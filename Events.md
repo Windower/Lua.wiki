@@ -64,3 +64,65 @@ This event fires when the player status (Idle, Resting, Engaged, Dead or Zoning)
 ## event_mp_change(old, new)
 * old [integer] - The prior MP value.
 * new [integer] - The new MP value.
+
+## event_tp_change(old, new)
+* old [integer] - The prior TP value.
+* new [integer] - The new TP value.
+
+## event_hpp_change(old, new)
+* old [integer] - The prior HPP value.
+* new [integer] - The new HPP value.
+
+## event_mpp_change(old, new)
+* old [integer] - The prior MPP value.
+* new [integer] - The new MPP value.
+
+## event_hpmax_change(old, new)
+* old [integer] - The prior maximum HP value.
+* new [integer] - The new maximum HP value.
+
+## event_mpmax_change(old, new)
+* old [integer] - The prior maximum MP value.
+* new [integer] - The new maximum MP value.
+
+## event_chat_message(isGM, mode, player, message)
+* isGM [boolean] - Flag to indicate if the message comes from a GM.
+* mode [integer] - The chatmode being used.
+* player [string] - Name of the player the chat message comes from.
+* message [string] - The message text.
+
+## event_emote(senderId, targetId, emoteId, motionOnly)
+* senderId [integer] - ID of the emote sender.
+* targetId [integer] - ID of the emote recipient.
+* emoteId [integer] - ID of the emote being used.
+* motionOnly [boolean] - Flag to indicate of the emote is being used as a motion only.
+
+## event_party_invite(senderId, sender, region)
+* senderId [integer] - ID of the sender.
+* sender [string] - Name of the player sending the party invite.
+* region [integer] - Region ID.
+
+## event_examined(examiner)
+* examiner [string] - Name of the player that examined.
+
+## event_time_change(old, new)
+* old [number] - Old timestamp.
+* new [number] - New timestamp.
+
+## event_day_change(day)
+* day [string] - Name of the day changed to.
+
+## event_moon_change(moon)
+* moon [string] - Name of the moon phase changed to.
+
+## event_moon_pct_change(pct)
+* pct [integer] - New moon percentage.
+
+## event_linkshell_change(linkshell)
+* linkshell [string] - Name of the linkshell being changed to.
+
+## event_zone_change(fromId, from, toId, to)
+* fromId [integer] - Zone ID of the departing zone.
+* from [string] - Name of the departing zone.
+* toId [integer] - Zone ID of the arriving zone.
+* to [string] - Name of the arriving zone.
