@@ -28,11 +28,11 @@ This event fires any time a status is lost.  There is no differentiation between
 
 ## event_gain_experience(isLimit, experience, chainNr)
 * isLimit [boolean] - Whether or not the experience gained is applied to limit points.
-* exp [integer] - The amount of experience gained.
+* experience [integer] - The amount of experience gained.
 * chainNr [integer] - The chain number of the kill that awarded the experience.
 
 ## event_lose_experience(experience)
-* exp [integer] - The amount of experience lost.
+* experience [integer] - The amount of experience lost.
 
 ## event_job_change(mjobId, mjob, mjobLvl, sjobId, sjob, sjobLvl)
 * mjobId [integer] - The ID of the main job being changed to.
