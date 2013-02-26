@@ -42,3 +42,30 @@ sub_job_full: string
 sub_job_id: int  
 targets_target_id: int  
 }
+
+## get_mob_by_id(id)
+* id[integer] - ID to lookup
+
+Returns either an empty table, or a table containing the mob information if it is found.  Mob information is structured as follows:  
+{  
+name: string  
+claim_id: int  
+distance: number  
+facing: number  
+hpp: int  
+id: int  
+is_npc: int  
+mob_type: int  
+model_size: number  
+speed: number  
+speed_base: number  
+render: int  
+status: int  
+target_id: int  
+x_pos: number  
+y_pos: number  
+z_pos: number  
+}
+
+## get_mob_array()
+Returns a table of mob entries, keyed by the string representation of their ID.
