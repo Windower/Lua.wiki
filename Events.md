@@ -8,6 +8,16 @@ This event fires when the addon is loaded.
 ## event_unload()
 This event fires immediately before the addon is unloaded.
 
+## event_addon_command(...)
+This event is called when a user command is triggered via the //lua c <addon name> command.  Arguments to this command are passed as variable arguments to the lua function.  It is suggested to bind top-level windower commands to plugins via the built-in alias functionality, for example, if your addon was named 'example' and you wanted to bind //test to it, you could write:  
+function event_load()  
+  send_command('alias test lua c example')  
+end  
+
+function event_unload()  
+  send_command('unalias test')  
+end  
+
 ## event_gain_status(id, name)
 * id [integer] - The ID of the status that was gained
 * name [string] - The text name of the status that was gained
