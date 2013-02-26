@@ -77,5 +77,6 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
 * 95: /jobemote RUN (guess at this point, confirm on update)
 
 # Weather codes
+* 0: Clear
 * 1: Sunshine
 * 14: Thunder
