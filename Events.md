@@ -2,6 +2,12 @@ Events are functions in addons that are automatically called in response to cond
 
 The event functions are:
 
+## event_load()
+This event fires when the addon is loaded.
+
+## event_unload()
+This event fires immediately before the addon is unloaded.
+
 ## event_gain_status(id, name)
 * id [integer] - The ID of the status that was gained
 * name [string] - The text name of the status that was gained
