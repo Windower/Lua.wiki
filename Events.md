@@ -104,6 +104,12 @@ This event fires when the player status (Idle, Resting, Engaged, Dead or Zoning)
 ## event_chat_message(isGM, mode, player, message)
 * isGM [boolean] - Flag to indicate if the message comes from a GM.
 * mode [integer] - The chatmode being used.
+    * 0: /say
+    * 1: /shout
+    * 3: /tell
+    * 4: /party
+    * 5: /linkshell
+    * 26: /yell
 * player [string] - Name of the player the chat message comes from.
 * message [string] - The message text.
 
