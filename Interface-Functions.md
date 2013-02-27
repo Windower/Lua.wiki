@@ -99,8 +99,8 @@ max_storage: int
 max_temporary: int  
 inventory_flags: int  
 storage_flags: int  
-equipment: {
-  ammo: int
+equipment: {  
+  ammo: int  
   ammo_slot_id: int  
   back: int  
   back_slot_id: int  
