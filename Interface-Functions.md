@@ -83,7 +83,7 @@ Returns a table of mob entries, keyed by the string representation of their ID.
 ## get_items()
 Returns a table containing information on the players current items.  The structure is as follows:  
 {  
-bank: { 1: {count: int, flags: int, id: int, slot_id: int, bazaar: int}, 2: {...} }  
+bank: { 1: {count: int, flags: int, id: int, slot_id: int, bazaar: int, extdata{0: byte0[int], 1: byte1[int] ...}}, 2: {...} }  
 locker: {...}  
 sack: {...}  
 satchel: {...}  
@@ -106,4 +106,4 @@ equipment: {
   back_slot_id: int  
   ...etc.  
 }  
-}
+}  
