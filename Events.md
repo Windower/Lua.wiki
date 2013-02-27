@@ -18,6 +18,10 @@ function event_unload()
   send_command('unalias test')  
 end  
 
+## event_ipc_message(msg)
+* msg [string] - IPC message sent
+This event is called to handle an IPC message.  The message is originated from the send_ipc_message function called on another windower instance with the same addon loaded.  The msg argument contains the text which send_ipc_message was called with.
+
 ## event_gain_status(id, name)
 * id [integer] - The ID of the status that was gained
 * name [string] - The text name of the status that was gained
