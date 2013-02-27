@@ -10,6 +10,16 @@ This function is used for writing text to the Windower console.
 
 This function is used to send a command to Windower.  This command is treated as if it were entered into the windower console, so no // prefix is necessary.
 
+## send_ipc_message(msg)
+* msg [string] - Message to send.
+
+This function sends an IPC message to all other windower instances that have the same addon loaded.  This message is handled by the event_ipc_message event.
+
+## open_url(url)
+* url [string] - URL to open.
+
+This function opens a URL in the default browser.  Similar to chatmon, it suffers the same limitation of some incompatibility, particularly with Firefox.
+
 ## add_to_chat(mode, msg)
 * mode [integer] - Chatmode to use.
 * msg [string] - Message to write.
@@ -69,3 +79,31 @@ z_pos: number
 
 ## get_mob_array()
 Returns a table of mob entries, keyed by the string representation of their ID.
+
+## get_items()
+Returns a table containing information on the players current items.  The structure is as follows:  
+{  
+bank: { 1: {count: int, flags: int, id: int, slot_id: int, bazaar: int}, 2: {...} }  
+locker: {...}  
+sack: {...}  
+satchel: {...}  
+inventory: {...}  
+storage: {...}  
+temporary: {...}  
+max_bank: int  
+max_locker: int  
+max_sack: int  
+max_satchel: int  
+max_inventory: int  
+max_storage: int  
+max_temporary: int  
+inventory_flags: int  
+storage_flags: int  
+equipment: {
+  ammo: int
+  ammo_slot_id: int  
+  back: int  
+  back_slot_id: int  
+  ...etc.  
+}  
+}
