@@ -76,7 +76,7 @@ This function returns a table with information on the player.  The structure is 
 
 Returns either an empty table, or a table containing the mob information if it is found.  Mob information is structured as follows:
 ```
-    {
+{
     name: string
     claim_id: int
     distance: number
