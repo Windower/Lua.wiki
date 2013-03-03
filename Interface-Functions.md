@@ -98,7 +98,8 @@ Returns either an empty table, or a table containing the mob information if it i
 ```
 
 ### get_mob_by_target_id(id)
-* id[integer] - TargetID to lookup  
+* id[integer] - TargetID to lookup
+
 Exactly the same as get_mob_by_id, but operates on target ID instead of ID.
 
 ### get_mob_array()
