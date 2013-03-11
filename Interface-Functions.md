@@ -94,6 +94,7 @@ Returns either an empty table, or a table containing the mob information if it i
     x_pos: number
     y_pos: number
     z_pos: number
+    pet_index: number  
 }
 ```
 
