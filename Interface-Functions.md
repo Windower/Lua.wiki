@@ -261,6 +261,6 @@ Table keys go from p0-p5, a10-a15, a20-a25
 * x_repeat[number] - X repetition value
 * y_repeat[number] - Y repetition value
 
-### prim_set_visible(prim_name, visible)
+### prim_set_visibility(prim_name, visible)
 * prim_name[string] - name of the primitive to operate on
 * visible[boolean] - Visibility
