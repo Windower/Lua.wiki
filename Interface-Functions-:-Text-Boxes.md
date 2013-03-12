@@ -53,3 +53,6 @@ These output interface functions allow the creation and manipulation of text box
 ### tb_set_visibility(tb_name, visible)
 * tb_name[string] - name of the text box to operate on
 * visible[boolean] - Visibility
+
+
+[[Back to other output functions|Interface Functions : Output]]
