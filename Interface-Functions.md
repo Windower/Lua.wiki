@@ -2,5 +2,5 @@ Interface Functions are functions that are called from Lua that interact with Wi
 
 * [[Input Functions|Interface Functions : Input]]
 * [[Output Functions|Interface Functions : Output]]
-* [[Interface Functions : Text Boxes]]
-* [[Interface Functions : Images]]
+  * [[Interface Functions : Text Boxes]]
+  * [[Interface Functions : Images]]
