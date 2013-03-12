@@ -27,3 +27,6 @@ This function opens a URL in the default browser.  Similar to chatmon, it suffer
 * msg [string] - Message to write.
 
 This function outputs to the chatlog.  The chatmode argument roughly corresponds to color; take a look at the spellcast color test XML to see what these values look like.
+
+
+[[Back to Interface Functions|Interface Functions]]
