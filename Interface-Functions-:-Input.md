@@ -145,3 +145,6 @@ Returns a table containing party information.  The structure of this table is:
 }  
 ```
 Table keys go from p0-p5, a10-a15, a20-a25
+
+
+[[Back to Interface Functions|Interface Functions]]
