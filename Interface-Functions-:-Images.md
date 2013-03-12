@@ -40,3 +40,6 @@ These interface functions allow for the display and manipulation of images.
 ### prim_set_visibility(prim_name, visible)
 * prim_name[string] - name of the primitive to operate on
 * visible[boolean] - Visibility
+
+
+[[Back to other output functions|Interface Functions : Output]]
