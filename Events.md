@@ -152,3 +152,18 @@ This event fires when the player status (Idle, Resting, Engaged, Dead or Zoning)
 * from [string] - Name of the departing zone.
 * toId [integer] - Zone ID of the arriving zone.
 * to [string] - Name of the arriving zone.
+
+## event_incoming_text(original, modified, color)
+* original [string] - The original incoming text message, before any modification by Windower
+* modified [string] - The current, modified, text message
+* color [integer] - The chatmode/color to use for this message
+
+This event is invoked on any INCOMING text to windower.  This is essentially anything that shows in your chat log (including add_to_chat messages, so be careful when calling that from within this method, as you can cause infinite loops).  
+**This function MUST return a string,int for the new modified and color values**
+
+## event_outgoing_text(original, modified)
+* original [string] - The original outgoing text message, before any modification by Windower
+* modified [string] - The current, modified, text message
+
+This event is invoked on any OUTGOING text to the game.  This boils down to anything entered into the game command line, as well as commands representing any action taken via menus or macros.  For instance, even though nothing is manually entered into the chatline for using echo drops via the inventory, this event will be called with the appropriate /item command.  
+**This function MUST return a string for the new modified value**
