@@ -1,5 +1,18 @@
 Input functions are used to retrieve information from the game.
 
+## get_windower_settings()
+This function returns a table with information on Windower.  The structure is as follows:
+```
+{  
+  x_res: int  
+  y_res: int  
+  ui_x_res: int  
+  ui_y_res: int  
+  launcher_version: number  
+  window_x_pos: int  
+  window_y_pos: int  
+}
+```
 
 ### get_player()
 This function returns a table with information on the player.  The structure is as follows:
