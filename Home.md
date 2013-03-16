@@ -15,7 +15,7 @@ Next you'll want to try and get some code running! There are lots of examples to
 ### Using Lua Scripts
 Lua scripts are similar to the files that are currently run via the //exec windower command.  Instead of just executing commands, though, Lua scripts are capable of their own logic and decision making. Once a Lua script finishes running, it is unloaded.
 
-You can run lua scripts via the //lua exec command.  For example, if you have a Lua script named ".../Windower4/scripts/test.lua", you would run it by typing:
+You can run lua scripts via the //lua exec command.  For example, if you have a Lua script named scripts/test.lua, you would run it by typing:
 
 `//lua exec test`
 
@@ -29,7 +29,7 @@ As implied above, these files belong in the Windower4/scripts folder.
 ### Using Lua Addons
 Lua addons are similar to Windower Plugins, in that they are loaded once and continue to remain active, acting upon events and commands.
 
-You can load Lua addons via the //lua load command, similar to plugins.  For example, if you had an addon named ".../Windower4/addons/test/test.lua", you would load it by typing:
+You can load Lua addons via the //lua load command, similar to plugins.  For example, if you had an addon named addons/test/test.lua, you would load it by typing:
 
 `//lua load test`
 
