@@ -8,7 +8,7 @@ Windower now features Lua integration, allowing anyone to write scripts and addo
 
 ## Getting Started
 
-First of all, you will need to familiarize yourself with Lua and how to get your project running. Archon has put together a great guide for programmers who are switching over to Lua which can be found here: [A Windower/Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers/page__pid__218985#entry218985). For a more broad introduction to Lua, consider a [Lua Tutorial](http://lua-users.org/wiki/TutorialDirectory).
+First of all, you will need to familiarize yourself with Lua and how to get your project running. Archon has put together a great guide for programmers who are switching over to Lua which can be found here: [A Windower/Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers/page__pid__218985#entry218985). For a more broad introduction to Lua, consider reading a [Lua Tutorial](http://lua-users.org/wiki/TutorialDirectory) and the [Lua Reference Manual](http://www.lua.org/manual/5.2/) .
 
 Next you'll want to try and get some code running! There are lots of examples to get ideas from in the [source repository](https://github.com/Windower/Lua).
 
