@@ -159,5 +159,23 @@ Returns a table containing party information.  The structure of this table is:
 ```
 Table keys go from p0-p5, a10-a15, a20-a25
 
+## get_ffxi_info()
+Returns a table containing information on the current state of FFXI, such as day/weather and if the player is logged in.  Structure is:
+```
+{  
+  day: string  
+  day_element: string  
+  moon: string  
+  moon_pct: int  
+  time: number  
+  zone: string  
+  zone_id: int  
+  logged_in: bool  
+  weather: string  
+  weather_element: string  
+  weather_id: int  
+  target: {mob structure}  
+}
+```
 
 [[Back to Interface Functions|Interface Functions]]
