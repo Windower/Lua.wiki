@@ -30,7 +30,7 @@ These interface functions allow for the display and manipulation of images.
 
 ### prim_set_texture(prim_name, texture)
 * prim_name[string] - name of the primitive to operate on
-* texture[string] - texture to set.  This path is relative to your addon directory.
+* texture[string] - texture to set.  This must be the absolute path to the file.
 
 ### prim_set_repeat(prim_name, x_repeat, y_repeat)
 * prim_name[string] - name of the primitive to operate on
