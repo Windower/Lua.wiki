@@ -251,22 +251,22 @@ Using a settings file should *not* be a replacement for default settings. These 
 require 'tablehelper'
 config = require 'config'
 
-settings = T{}
-settings.mode = 'a'
-settings.color = 'red'
-settings.size = 2.25
-settings:update(config.load())
+local defaults = T{}
+defaults.mode = 'a'
+defaults.color = 'red'
+defaults.size = 2.25
+settings = config.load(defaults)
 ```
 
-To save settings to file, there are two modes, a global and a per-character local mode. To save settings for one character only, call `config.save(settings)`, where `settings` contains the current settings structure. To save it globally for all characters, use `config.save(settings, 'all')`. Continuing from the above example:
+To save settings to file, there are two modes, a global and a per-character local mode. To save settings for one character only, call `settings:save()`, where `settings` contains the current settings structure. To save it globally for all characters, use `settings:save('all')`. Continuing from the above example:
 
 ```lua
 settings.mode = 'x'
 settings.color = 'blue'
 settings.size = 3.0
-config.save(settings, 'all')
+settings:save('all')
 settings.size = 2.5
-config.save(settings)
+settings:save()
 ```
 
 This would create the following XML (assuming character name Xcloudseferotx):
