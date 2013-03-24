@@ -108,11 +108,11 @@ function event_unload()
 end
 ```
 
-# Libraries
+## Libraries
 
 Lua itself is very minimalistic in design. It offers very little functionality outside of the most basic things. For many things that are missing, there are libraries available that anyoen can use when writing addons.
 
-## Tables
+### Tables
 
 Since tables are Lua's only (proper) data structure, handling them because essential. Sadly, this is also very complex. Many times we need to iterate through a loop to do something to it: find elements, transform elements, count the number of elements, slice a certain range of elements, find the right key that points to an element, etc. To use tables more efficiently to that end, there's the `tablehelper` library, that introduces many of those features. To load it, simply type `require 'tablehelper'` at the top of your file.
 
@@ -159,7 +159,7 @@ print(t3:sort():concat(', '))	-- Result: "2, 3, 6, 7"
 
 The full set of T-table functions, along with their documentation, can be found [here](https://github.com/Windower/Lua/blob/master/addons/libs/tablehelper.lua).
 
-## Strings
+### Strings
 
 Same as tables, strings were amended significantly. To use this library, type `require 'stringhelper'`. Here are some examples:
 
@@ -198,7 +198,7 @@ elseif str:isin('2', '4', '8', '16')
 end
 ```
 
-## Files
+### Files
 
 File input/output was also facilitated with the `filehelper` library. Unlike the previous two, you can't just require this module, because it doesn't modify any global namespaces like tables and strings. Instead you need to load it by assigning it to a variable, like this:
 
@@ -223,7 +223,7 @@ if lines:equals(lines2) then
 end
 ```
 
-## Logging
+### Logging
 
 The logging module, called `logger`, is one of the few libraries that can be modified with a settings file. The file called logger.xml contains settings to provide a regular log color, an error color, a warning color and a notice color. Using those functions to print will usually output into the chatlog directly (except for `flog`, which always prints to file), unless `logtofile` in the settings is set to `true`.
 
@@ -242,7 +242,7 @@ table.vprint(t)				-- Prints a table in a vertical format with proper indentatio
 
 If the global `_addon.name` variable is set, it will prefix all log messages with that value, so it's obvious which addon the print came from.
 
-## Settings loader
+### Settings loader
 
 The module to handle settings management is called `config`. Like the file helper, it has to be loaded into a variable to be accessed. `config` can be called with a file name, but if omitted it will search for a `settings.xml` or `settings.json` is in the `data/` directory. This file will be loaded permanently (unless overwritten) during the addon's runtime and settings can be saved to file again with it.
 
