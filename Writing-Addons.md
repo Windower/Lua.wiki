@@ -36,7 +36,7 @@ If you are unsure about licensing issues with external libraries, you might wann
 ### Licensing
 
 At the beginning of every source file (every file containing Lua code, not XML, JSON or any other data files), you need to include the following disclaimer in a comment at the top:
-```
+```text
 Copyright (c) <year>, <your name>
 All rights reserved.
 
