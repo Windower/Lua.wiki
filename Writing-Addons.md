@@ -110,7 +110,7 @@ end
 
 ## Libraries
 
-Lua itself is very minimalistic in design. It offers very little functionality outside of the most basic things. For many things that are missing, there are libraries available that anyoen can use when writing addons.
+Lua itself is very minimalistic in design. It offers very little functionality outside of the most basic things. For many things that are missing, there are libraries available that anyone can use when writing addons.
 
 ### Tables
 
