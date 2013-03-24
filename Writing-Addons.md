@@ -64,7 +64,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Replace <year>, <your name> and <addon name> with the respective values. Every addon needs this BSD license disclaimer or the code won't be accepted.
+Replace &lt;year&gt;, &lt;your name&gt; and &lt;addon name&gt; with the respective values. Every addon needs this BSD license disclaimer or the code won't be accepted.
 
 ## Addon setup
 
