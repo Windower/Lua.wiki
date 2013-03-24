@@ -12,7 +12,7 @@ If you haven't used Git before, here is the rough idea of how it works:
 3. Once you've made your changes (like a new addon), you need to issue a pull request on GitHub.
 4. One of the Windower people will merge your changes, assuming they check out and meet all the requirements (see below).
 
-This is the development process for any GitHub project you don't have direct access to.
+This is the development process for any GitHub project you don't have direct access to. Check out the respective help entries for the [fork](https://help.github.com/articles/fork-a-repo) and [pull request](https://help.github.com/articles/using-pull-requests) processes.
 
 ### Addons
 
@@ -36,7 +36,7 @@ If you are unsure about licensing issues with external libraries, you might wann
 ### Licensing
 
 At the beginning of every source file (every file containing Lua code, not XML, JSON or any other data files), you need to include the following disclaimer in a comment at the top:
-```none
+```
 Copyright (c) <year>, <your name>
 All rights reserved.
 
@@ -114,7 +114,7 @@ Lua itself is very minimalistic in design. It offers very little functionality o
 
 ### Tables
 
-Since tables are Lua's only (proper) data structure, handling them because essential. Sadly, this is also very complex. Many times we need to iterate through a loop to do something to it: find elements, transform elements, count the number of elements, slice a certain range of elements, find the right key that points to an element, etc. To use tables more efficiently to that end, there's the `tablehelper` library, that introduces many of those features. To load it, simply type `require 'tablehelper'` at the top of your file.
+Since tables are Lua's only (proper) data structure, handling them becomes essential. Sadly, this is also very complex. Many times we need to iterate through a loop to do something to it: find elements, transform elements, count the number of elements, slice a certain range of elements, find the right key that points to an element, etc. To use tables more efficiently to that end, there's the `tablehelper` library, that introduces many of those features. To load it, simply type `require 'tablehelper'` at the top of your file.
 
 It will not only introduce many functions, but also a new table constructor. Here is an extended example in pure Lua:
 ```lua
