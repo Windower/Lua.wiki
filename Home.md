@@ -10,7 +10,7 @@ Windower now features Lua integration, allowing anyone to write scripts and addo
 
 First of all, you will need to familiarize yourself with Lua and how to get your project running. Archon has put together a great guide for programmers who are switching over to Lua which can be found here: [A Windower/Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers/page__pid__218985#entry218985). For a more broad introduction to Lua, consider reading a [Lua Tutorial](http://lua-users.org/wiki/TutorialDirectory) and the [Lua Reference Manual](http://www.lua.org/manual/5.2/) .
 
-Next you'll want to try and get some code running! There are lots of examples to get ideas from in the [source repository](https://github.com/Windower/Lua).
+Next you'll want to try and get some code running! There are lots of examples to get ideas from in the [source repository](https://github.com/Windower/Lua). A Windower-specific addon guide can be found [here](https://github.com/Windower/Lua/wiki/Writing-Addons), which introduces how plugins should be created and what tools are available for addon developers.
 
 ### Using Lua Scripts
 Lua scripts are similar to the files that are currently run via the //exec windower command.  Instead of just executing commands, though, Lua scripts are capable of their own logic and decision making. Once a Lua script finishes running, it is unloaded.
@@ -40,9 +40,16 @@ or:
 These files live within the Windower4/addons directory. Each addon needs a directory corresponding to its name which should also include a readme describing your module.
 
 
-## Lua API Documentation
+## Developer tools
+
+### LuaCore API Documentation
 [[Events]] are functions declared in an addon that are automatically called by Windower in response to changing game conditions.  To use them, simply add the appropriate event to your addon Lua file.
 
 [[Interface Functions]] are functions that lua scripts and addons can call to interact with Windower.  No special action is required to use these functions, they are callable from any script or addon at all times.
 
 [[Game IDs]] are integer ID codes used by the game internally. Many events use these to transmit data, and this page provides a reference.
+
+### Lua Programming Guides
+[Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers)
+
+[[Writing Addons]]
