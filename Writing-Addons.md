@@ -29,7 +29,7 @@ If you have any scripts or static data files you want to use in your addon, whic
 
 ### Libraries
 
-Sometimes (read: always) you will want to use other libraries to make your coding life a bit easier. There's two ways to handle those. If you think they are specific to your own problem/addon, they should be placed in the addon's root directory. If you think that more people and other addons might benefit from them, place them in the `Windower/addon/libs/` directory. LuaCore will look in the addon's root directory first, the in the general libs directory.
+Sometimes (read: always) you will want to use other libraries to make your coding life a bit easier. There are two ways to handle those. If you think they are specific to your own problem/addon, they should be placed in the addon's root directory. If you think that more people and other addons might benefit from them, place them in the `Windower/addon/libs/` directory. LuaCore will look in the addon's root directory first, the in the general libs directory.
 
 If you are unsure about licensing issues with external libraries, you might wanna contact someone at Windower headquarters during their business hours.
 
