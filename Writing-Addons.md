@@ -12,7 +12,7 @@ If you haven't used Git before, here is the rough idea of how it works:
 3. Once you've made your changes (like a new addon), you need to issue a pull request on GitHub.
 4. One of the Windower people will merge your changes, assuming they check out and meet all the requirements (see below).
 
-This is the development process for any GitHub project you don't have direct access to. Check out the respective help entries for the [fork](https://help.github.com/articles/fork-a-repo) and [pull request](https://help.github.com/articles/using-pull-requests) processes.
+This is the development process for any GitHub project you don't have direct access to. For further information, check out the respective help entries for the [fork](https://help.github.com/articles/fork-a-repo) and [pull request](https://help.github.com/articles/using-pull-requests) processes for a more in-depth guide on how each of them works.
 
 ### Addons
 
