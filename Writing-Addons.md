@@ -7,6 +7,7 @@ Writing your own Lua addon comes with a few pitfalls. While anyone is free to tr
 The first thing you need to do is learn to use GitHub. There is a decent [client](http://windows.github.com/ for Windows) available, which will make life easier if you want to develop an addon. (If, for some reason, you wanna develop them on Linux, the git command line tool is quite helpful and easy to use, but this guide will not go into depth on how to use it).
 
 If you haven't used Git before, here is the rough idea of how it works:
+
 1. The main Windower repository contains every addon that has been published officially. It's the repository the Windower launcher reads from and downloads missing and updated files from.
 2. You cannot push changes to this repository yourself. Instead you have to fork the repository, i.e. make a copy of it and change/add/remove whatever you think needs to be done in there. This includes making new addons.
 3. Once you've made your changes (like a new addon), you need to issue a pull request on GitHub.
