@@ -264,9 +264,10 @@ To save settings to file, there are two modes, a global and a per-character loca
 settings.mode = 'x'
 settings.color = 'blue'
 settings.size = 3.0
-settings:save('all')
+settings:save('all')		-- Saves these settings for all characters
+
 settings.size = 2.5
-settings:save()
+settings:save()			-- Saves settings for the current character only
 ```
 
 This would create the following XML (assuming character name Xcloudseferotx):
