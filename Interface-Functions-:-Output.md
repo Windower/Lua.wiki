@@ -28,5 +28,9 @@ This function opens a URL in the default browser.  Similar to chatmon, it suffer
 
 This function outputs to the chatlog.  The chatmode argument roughly corresponds to color; take a look at the spellcast color test XML to see what these values look like.
 
+### set_mob_name(id, name)
+* id [integer] - ID of the mob
+* name [string] - New name to set for the mob
 
+This function changes the name of a mob to the string you specify.
 [[Back to Interface Functions|Interface Functions]]
