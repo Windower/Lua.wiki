@@ -285,3 +285,166 @@ This would create the following XML (assuming character name Xcloudseferotx):
 	</xcloudseferotx>
 </settings>
 ```
+
+## Advanced techniques
+
+### Namespaces
+
+Lua's namespaces are something that addon writers generally won't have to worry about, but something that's crucial to library module writers. It's generally desirable to isolate namespaces, so that variable names and symbols from different modules don't conflict.
+
+Lua supports only one kind of scoping, and that's nesting tables. The following are identical:
+```lua
+t.a
+t['a']
+```
+
+This holds true for functions as well, as they're nothing but callable variables, and thus also extends to the `:` syntactic sugar notion, meaning the following are all equivalent:
+```lua
+t.a(x)
+t['a'](x)
+x:a()
+```
+
+This is especially annoying if you have a table which you want to define methods on. Since methods are nothing but keys, it means you can't have arbitrary nameable tables to emulate objects as known from other object-oriented languages.
+
+This is already a problem in the aforementioned `config` library. It uses `settings:save()` to save the current settings. However, as we just saw, `save` is nothing more than a key in the `settings` table. So if someone defined a settings-variable named "save", `settings:save()` wouldn't work anymore, and they'd have to call `config.save(settings)` manually.
+
+While some of these problems cannot be fixed, others can. The solution for most libraries is to not dump anything in the global namespace, unless it amends an existing namespace such as `table` or `string`. Instead, all variables and methods can be declared local, and the result returned, like so:
+```lua
+local foo = {}
+
+function foo.m()
+	-- Something
+end
+
+return foo
+```
+
+Then the including file would not just `require 'foo'`, but instead assign it to a variable:
+```lua
+f = require 'foo'
+
+f.m()
+```
+
+### Metatables
+
+Lua's metatables dictate table behavior, and as such the behavior of all objects except for primitives (boolean, numbers, strings). Metatables contain settings about the namespace, and how objects with that metatable should react to certain operators. As such, it's also used to overload operators. Metatables themselves are just regular tables that contain certain keys. That's why they can be stored in and passed as variables like any other data type.
+
+As an example, in the `tablehelper` module, the addition operator was overloaded to allow combining tables:
+```lua
+
+function table.extend(t1, t2)
+	-- Code to merge tables
+end
+
+mt = {__add = table.extend}		-- This is the definition of the metatable
+t1 = setmetatable({1,2,3}, mt)
+t2 = setmetatable({4,5,6}, mt)
+t = t1 + t2				-- t now contains {1,2,3,4,5,6}
+```
+
+This can be used for a number of interesting hacks. For example, you can overload the `__index` operator, which tells the interpreter in which namespace to look when indexing the variable. This is used to emulate the string behavior for tables in the `tablehelper` module, so table can be accessed like strings. Excerpt from the code:
+```lua
+-- Constructor for T-tables.
+-- t = T{...} for explicit declaration.
+-- t = T(regular_table) to cast to a T-table.
+function T(t)
+	if t == nil then
+		return
+	end
+	
+	-- Sets T's metatable's index to the table namespace, which will take effect for all T-tables.
+	-- This makes every function that tables have also available for T-tables.
+	return setmetatable(t, {__index = table, __add = table.extend})
+end
+
+t = T{'a','b','c'}
+
+t:concat('/')				-- Results in "a/b/c"
+```
+
+### Funcional programming toolset
+
+People familiar with functional programming know how powerful it can be when used correctly. This section will not discuss (or even advocate) functional programming in itself, but some techniques that resulted from it and are commonly used in functional programming languages, and increasingly outside of such.
+
+The functional library is called `functools` and loads its functions into various namespaces. Among others, it modifies the `string` and `table` namespace, and adds a `boolean` and `functools` namespace.
+
+#### Map, Filter, Reduce
+
+Three of the most well-known functional techniques to operate on lists or list-like structures (any iterable) are the map, filter and reduce functions (excerpt from the `functools` module):
+```lua
+-- Applies function fn to all elements of the table and returns the resulting table.
+function table.map(t, fn)
+	-- Code
+end
+
+-- Returns a table with all elements from t that satisfy the condition fn, or don't
+-- satisfy condition fn, if reverse is set to true. Defaults to false.
+function table.filter(t, fn)
+	-- Code
+end
+
+-- Returns the result of applying the function fn to the first two elements of t, then
+-- again on the result and the next element from t, until all elements are accumulated.
+-- init is an optional initial value to be used. If provided, init and t[1] will be
+-- compared first, otherwise t[1] and t[2].
+function table.reduce(t, fn, init)
+	-- Code
+end
+```
+
+Having defined those three as stated, here is what we can do with them:
+```lua
+str = 'your mog locker lease is valid until 2014/4/6 8:18:08, kupo.'
+t = str:split(' ')
+log(t:map(ucfirst):sconcat())
+-- Outputs: 'Your Mog Locker Lease Is Valid Until 2014/4/6 8:18:08, Kupo.'
+
+t = T{1,2,3,4,5,6,7,8}
+even = t:filter(math.even)		-- Where math.even(x) == return x%2 == 0
+odd = t:filter(math.odd)		-- Where math.odd(x) == return x%2 == 1
+-- Outputs: even == {2,4,6,8}; odd == {1,3,5,7}
+
+even_sum = even:reduce(math.sum)	-- Where math.sum(x,y) == x+y
+odd_mult = odd:reduce(math.mult)	-- Where math.mult(x,y) == x*y
+-- Outputs: even_sum == 20; odd_mult == 105
+```
+
+#### Operating on functions
+
+As with all languages that treat functions as first-class objects, it's possible to operate on functions themselves. This allows for some handy shortcuts. For example, we can partially apply a function to a number of arguments. For example, if we wanted to add 10 to every number in a table, and then append '!' to every word in a sentence, we could do this:
+```lua
+t = {1,2,3,4,5}
+t:map(functools.apply(math.sum, 10))			-- Where math.sum adds two numbers
+-- Outputs: {11, 12, 13, 14, 15}
+
+t = ('this is sparta'):split(' ')
+t:map(functools.endapply(concat, '!')):sconcat()	-- Where concat concatenates two strings
+-- Outputs: "this! is! sparta!"
+```
+
+Similarly, we can pipe function output from one function to another:
+```lua
+names = T{'AIKAR', 'AZARIL', 'CLIFF', 'STARHAWK', 'TAJ'}
+names:map(string.ucfirst..string.lower)
+-- Outputs: {'Aikar', 'Azaril', 'Cliff', 'Starhawk', 'Taj'}
+```
+
+Unfortunately, this can get ugly when combined:
+```lua
+t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
+functools.pipe(string.char, functools.pipe(table.unpack, functools.endapply(table.filter, math.even)))(t)
+-- Outputs: BDFHJLNPRTVXZ
+```
+
+That's where the previously mentioned operator overloading comes in handy. Function piping uses the concatenation operator (`..`). Partial application uses a `+` and `-` for applying from the front and the end respectively. This reduces our previous code significantly, and even allows multiple chaining:
+```lua
+t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
+(string.char..table.unpack..table.filter-{math.even})(t)
+-- Outputs: BDFHJLNPRTVXZ
+
+str = 'This is a \\x1F\\x05string with some\\x1E\\x01 color \\x1E\\xA1information \\x1F\\x80attached.'
+str:gsub('\\x([%w%d][%w%d])', string.char..tonumber-{16})
+-- Outputs: (The above string, with the literal color codes translated to ingame colors)
+```
