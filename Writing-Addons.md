@@ -466,7 +466,7 @@ t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
 (string.char..table.unpack..table.filter-{math.even})(t)
 -- Outputs: BDFHJLNPRTVXZ
 
-str = 'This is a \\x1F\\x05string with some\\x1E\\x01 color \\x1E\\xA1information \\x1F\\x80attached.'
+str = 'This is a \\\\x1F\\\\x05string with some\\\\x1E\\\\x01 color \\\\x1E\\\\xA1information \\x1F\\x80attached.'
 str:gsub('\\x([%w%d][%w%d])', string.char..tonumber-{16})
 -- Outputs: (The above string, with the literal color codes translated to ingame colors)
 ```
