@@ -327,6 +327,28 @@ f = require 'foo'
 f.m()
 ```
 
+Global namespaces are also the only way to resolve some circular dependencies within Lua code. For example, if two modules want to require each other, the interpreter enters an infinite loop. It can normally resolve multiple includes, because it saves previously loaded files in an internal table, where it can look it up. However, it only saves a file there once it's fully loaded, meaning it will still try to resolve the circular reference.
+
+The only way to prevent that is to globally store a variable indicating a module being currently loaded. Necessarily, that declaration has to come before the circular inclusion.
+
+File A:
+```lua
+_libs = _libs or {}
+_libs.A = true
+_libs.B = require 'B'
+```
+
+File B:
+```lua
+_libs = _libs or {}
+_libs.B = true
+_libs.A = require 'A'
+```
+
+This seems kinda roundabout, and, like many things in Lua, could have been handled better. But it works, and will prevent circular loading. It has to be adjusted slightly, if loaded libraries are supposed to be stored in variables. For reference on how to handle that, check some of the current files in the `/libs` directory.
+
+Another useful global namespace that was mentioned before is `_addon`, where addon information can be stored. `logger`, for example, uses it to automatically prefix output based on the addon it's from, to quickly identify what's printing to the chatlog.
+
 ### Metatables
 
 Lua's metatables dictate table behavior, and as such the behavior of all objects except for primitives (boolean, numbers, strings). Metatables contain settings about the namespace, and how objects with that metatable should react to certain operators. As such, it's also used to overload operators. Metatables themselves are just regular tables that contain certain keys. That's why they can be stored in and passed as variables like any other data type.
