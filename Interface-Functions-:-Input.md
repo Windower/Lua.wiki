@@ -178,4 +178,9 @@ Returns a table containing information on the current state of FFXI, such as day
 }
 ```
 
+### convert_auto_trans(string msg)
+* msg [string] - Message to convert autotranslate codes in
+
+The return value from this function will be the input message with autotranslate codes replaced with the english text of the autotranslate lookup
+
 [[Back to Interface Functions|Interface Functions]]
