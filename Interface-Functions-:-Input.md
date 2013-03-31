@@ -56,6 +56,7 @@ This function returns a table with information on the player.  The structure is 
     sub_job_full: string
     sub_job_id: int
     targets_target_id: int
+    in_combat: bool  
 }
 ```
 
