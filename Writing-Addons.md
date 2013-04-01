@@ -235,7 +235,7 @@ error(a, b, c, ...)			-- Like log, prefixed with 'Error: ' in the specified colo
 warning(a, b, c, ...)			-- Like log, prefixed with 'Warning: ' in the specified color
 notice(a, b, c, ...)			-- Like log, prefixed with 'Notice: ' in the specified color
 flog(f, a, b, c, ...)			-- Like log, but always to file
-					-- Will print to the specified defaultfile if set to nil
+					-- Will print to the specified defaultfile if f is set to nil
 
 table.print(t)				-- Prints a table into one line
 table.vprint(t)				-- Prints a table in a vertical format with proper indentation
@@ -386,6 +386,8 @@ t = T{'a','b','c'}
 t:concat('/')				-- Results in "a/b/c"
 ```
 
+Due to its nature to modify behavior, this is what is needed to emulate object inheritance and is thus Lua's way to allow for an object-oriented paradigm.
+
 ### Funcional programming toolset
 
 People familiar with functional programming know how powerful it can be when used correctly. This section will not discuss (or even advocate) functional programming in itself, but some techniques that resulted from it and are commonly used in functional programming languages, and increasingly outside of such.
@@ -449,11 +451,13 @@ t:map(functools.endapply(concat, '!')):sconcat()	-- Where concat concatenates tw
 Similarly, we can pipe function output from one function to another:
 ```lua
 names = T{'AIKAR', 'AZARIL', 'CLIFF', 'STARHAWK', 'TAJ'}
-names:map(string.ucfirst..string.lower)
+names:map(functools.pipe(string.ucfirst, string.lower))
 -- Outputs: {'Aikar', 'Azaril', 'Cliff', 'Starhawk', 'Taj'}
 ```
 
-Unfortunately, this can get ugly when combined:
+`functools.pipe(fn1, fn2)(...)` is equivalent to `fn1(fn2(...))`, meaning the functions are applied right-to-left. As such it corresponds to the mathematical definition of function composition.
+
+Unfortunately, using these methods can get ugly when combined:
 ```lua
 t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
 functools.pipe(string.char, functools.pipe(table.unpack, functools.endapply(table.filter, math.even)))(t)
@@ -469,4 +473,57 @@ t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
 str = 'This is a \\\\x1F\\\\x05string with some\\\\x1E\\\\x01 color \\\\x1E\\\\xA1information \\x1F\\x80attached.'
 str:gsub('\\x([%w%d][%w%d])', string.char..tonumber-{16})
 -- Outputs: (The above string, with the literal color codes translated to ingame colors)
+```
+
+Similarly, we can rewrite the previous string operation:
+```lua
+names = T{'AIKAR', 'AZARIL', 'CLIFF', 'STARHAWK', 'TAJ'}
+names:map(string.ucfirst..string.lower)
+-- Outputs: {'Aikar', 'Azaril', 'Cliff', 'Starhawk', 'Taj'}
+```
+
+This deserves special mention, because the function string.ucfirst..string.lower is perfectly suited to create character-names in the ingame format, which has all letters in lower case except the first, which is always in upper case. This is useful for name comparison, since that is case-sensitive.
+
+And finally, there's function negation, used with `functools.negate`, which can be used with the unary minus operator. This can be useful to reverse a filter, for example:
+```lua
+t = T{1,2,3,4,5,6,7,8}
+evens = t:filter(math.even)
+odds1 = t:filter(math.odd)
+odds2 = t:filter(functools.negate(math.even))
+odds3 = t:filter(-math.even)
+
+odds1 == odds2
+-- Outputs: true
+
+odds2 == odds3
+-- Outputs: true
+```
+
+#### Anonymous functions
+
+Sometimes you have a custom function that you want to apply, but can use it inline and redefining it outside would be bothersome. Lua provides a way to do that with anonymous functions, often denoted by a lambda keyword in other languages.
+
+Assume you want to filter all elements that start with an 'm' from a table:
+```lua
+t = T{'meh', 'foo', 'bar', 'muh', 'baz', 'meow'}
+t:filter(function(x) return x:startswith('m') end)
+-- Outputs: T{'meh', 'muh', 'meow'}
+```
+
+Note that in simple cases, like this, it could have been handled with a function operator, as mentioned before:
+```lua
+t = T{'meh', 'foo', 'bar', 'muh', 'baz', 'meow'}
+t:filter(string.startswith-{'m'})
+-- Outputs: T{'meh', 'muh', 'meow'}
+```
+
+However, there's more complex examples of such anonymous function usage that are harder to handle with function operators:
+```lua
+t = T{23, 65, 531, 123, 564, 231, 32, 75, 20, 12, 532}
+t:filter(function(x) return x > 50 and x % 3 == 0 end)
+-- Outputs: T{531, 123, 564, 231, 75}
+
+t = T{23, 65, 531, 123, 564, 231, 32, 75, 20, 12, 532}
+t:map(function(x) if x < 10 then return 100*x elseif x < 100 then return 10*x else return x end end)
+-- Outputs: T{230, 650, 531, 123, 564, 231, 320, 750, 200, 120, 532}
 ```
