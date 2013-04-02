@@ -1,0 +1,1 @@
+message represents the specific subtype of this action.  For instance, a normal melee hit is a message of 1, a miss is 15, and a crit is 67.
