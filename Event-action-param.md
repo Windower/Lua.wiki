@@ -1,1 +1,0 @@
-param is the parameter value passed to this event_action.  This is typically used for things such as a spell or jobability ID.
