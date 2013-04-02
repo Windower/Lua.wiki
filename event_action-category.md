@@ -6,4 +6,4 @@ Category represents the type of this action.  The possible values are as follows
 [[6 - Use Job Ability|event_action/category/6]]  
 [[7 - Begin Weaponskill|event_action/category/7]]  
 [[8 - Start Casting|event_action/category/8]]  
-[[9 - Start Using Item|event_action/category/9]]
+[[9 - Start Using Item/Item Interrupted|event_action/category/9]]
