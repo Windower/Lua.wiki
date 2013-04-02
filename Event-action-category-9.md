@@ -1,9 +1,9 @@
-base table {  
- actor_id = int ---mob id of item user  
- target_count = int  
- targets {  
-  actions {  
-   has_spike_effect = int  
+*base table {  
+ *actor_id = int ---mob id of item user  
+ *target_count = int  
+ *targets {  
+  *actions {  
+   *has_spike_effect = int  
    effect = int  
    message = int  
    unknown = int  
