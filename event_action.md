@@ -8,7 +8,8 @@ The act parameter is a table containing the action information.  The structure i
 * [[target_count|event_action/target_count]]: int
 * [[category|event_action/category]]: int
 * [[param|event_action/param]]: int
-* [[animation_category|event_action/animation_category]]: int
-* [[animation|event_action/animation]]: int
-* [[unknown|event_action/unknown]]: int
+* [[unknown_1|event_action/unknown_1]]: int
+* [[unknown_2|event_action/unknown_2]]: int
+* [[unknown_3|event_action/unknown_3]]: int
+* [[unknown_4|event_action/unknown_4]]: int
 * [[targets|event_action/targets]]: table
