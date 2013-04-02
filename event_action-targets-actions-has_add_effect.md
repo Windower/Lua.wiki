@@ -1,0 +1,1 @@
+This will be 1 if the action had an additional effect, 0 if not.
