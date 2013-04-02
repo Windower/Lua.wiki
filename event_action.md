@@ -12,5 +12,5 @@ The act parameter is a table containing the action information.  The structure i
 [[param|event_action/param]]: int,  
 [[unknown|event_action/unknown]]: int,  
 [[target_count|event_action/target_count]]: int,  
-[[targets|event_action/category]]: table,  
+[[targets|event_action/targets]]: table,  
 }
