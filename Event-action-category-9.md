@@ -1,4 +1,4 @@
-``base table {  
+base table {  
 	actor_id = int ---mob id of item user  
 	target_count = int  
 	targets {  
@@ -29,4 +29,3 @@
 	unknown = int  
 	animation_category = int  
 }  
-``
