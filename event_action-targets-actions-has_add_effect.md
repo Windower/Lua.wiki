@@ -1,1 +1,1 @@
-This will be 1 if the action had an additional effect, 0 if not.
+This will be `true` if the action had an additional effect, `false` if not.
