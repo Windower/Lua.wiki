@@ -1,0 +1,1 @@
+target_count is the number of entries in the targets table.  Each target your spell or ability affects will have an entry in this table.
