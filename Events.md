@@ -2,6 +2,8 @@ Events are functions in addons that are automatically called in response to cond
 
 The event functions are:
 
+## [[event_action]]
+
 ## event_load()
 This event fires when the addon is loaded.
 
