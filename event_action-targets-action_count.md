@@ -1,0 +1,1 @@
+This is the number of actions contained in this target.  What each action represents depends on the type of event_action this is.  For example, in a melee round event_action, each individual action is one hit of that round.
