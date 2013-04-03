@@ -7,4 +7,4 @@ Category represents the type of this action.  The possible values are as follows
 [[7 - Begin Weaponskill|event_action/category/7]]  
 [[8 - Begin or Finish Spell Casting|event_action/category/8]]  
 [[9 - Begin Using Item/Item Interrupted|event_action/category/9]]  
-[[14 - DNC JA (Jigs and Waltzes confirmed)|event_action/category/14]]  
+[[14 - Unblinkable JAs (Jigs and Waltzes confirmed)|event_action/category/14]]  
