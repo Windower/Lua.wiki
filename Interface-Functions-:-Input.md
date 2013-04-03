@@ -1,6 +1,6 @@
 Input functions are used to retrieve information from the game.
 
-## get_windower_settings()
+### get_windower_settings()
 This function returns a table with information on Windower.  The structure is as follows:
 ```
 {  
@@ -160,7 +160,7 @@ Returns a table containing party information.  The structure of this table is:
 ```
 Table keys go from p0-p5, a10-a15, a20-a25
 
-## get_ffxi_info()
+### get_ffxi_info()
 Returns a table containing information on the current state of FFXI, such as day/weather and if the player is logged in.  Structure is:
 ```
 {  
@@ -183,5 +183,20 @@ Returns a table containing information on the current state of FFXI, such as day
 * msg [string] - Message to convert autotranslate codes in
 
 The return value from this function will be the input message with autotranslate codes replaced with the english text of the autotranslate lookup
+
+### get_camera()
+Returns a table containing information about the camera. The structure of the table is:
+```
+{  
+  x: number
+  y: number
+  z: number
+  orientation_x: number
+  orientation_y: number
+  orientation_z: number
+  orientation_w: number
+  matrix: table
+}
+```
 
 [[Back to Interface Functions|Interface Functions]]
