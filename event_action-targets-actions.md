@@ -1,4 +1,4 @@
-actions is a table representing a single action.  For example, in a combat event_action call, a single entry of this table represents 1 attack.  If you triple attack in a round of combat, there will be 3 actions, one for each individual hit.  The structure is as follows, and each attribute is clickable for more information:  
+actions is a table representing a single action.  For example, in a combat event_action call, a single entry of this table represents 1 attack.  If you triple attack in a round of combat, there will be 3 actions, one for each individual hit.  The structure is as follows, and each attribute is clickable for more information. It is notable that Skillchains count as additional effects:  
 * [[reaction|event_action/targets/actions/reaction]]: int
 * [[animation|event_action/targets/actions/animation]]: int
 * [[effect|event_action/targets/actions/effect]]: int
