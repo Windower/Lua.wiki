@@ -8,5 +8,3 @@ Category represents the type of this action.  The possible values are as follows
 [[8 - Begin or Finish Spell Casting|event_action/category/8]]  
 [[9 - Begin Using Item/Item Interrupted|event_action/category/9]]  
 [[14 - DNC JA (Jigs and Waltzes confirmed)|event_action/category/14]]  
-[[15 - Missed Melee Attack|event_action/category/1]]  
-[[67 - Melee Critical Hit|event_action/category/1]]  
