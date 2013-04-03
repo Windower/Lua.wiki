@@ -9,4 +9,4 @@ Category represents the type of this action.  The possible values are as follows
 * [[8: Begin or Finish Spell Casting|event_action/category/8]]  
 * [[9: Begin Using Item/Item Interrupted|event_action/category/9]]  
 * [[12: Begin Ranged Attack|event_action/category/12]]  
-* [[14: Unblinkable JAs (Jigs and Waltzes confirmed)|event_action/category/14]]  
+* [[14: Unblinkable Job Abilities (Jigs and Waltzes confirmed)|event_action/category/14]]  
