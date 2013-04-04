@@ -1,4 +1,4 @@
-These are some values that I have found so far, all for Category:3 (completed WS):  
+These are some values that I have found so far, all for Category:3 (completed WS) with Skillchains:  
  * 1 - Light  
  * 2 - Darkness  
  * 3 - Gravitation  
