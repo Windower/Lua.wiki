@@ -1,5 +1,5 @@
 * actor_id: mob id
-* category: 9
+* category: 11
 * param: ws id
 * **targets**
     * id: target_ID
