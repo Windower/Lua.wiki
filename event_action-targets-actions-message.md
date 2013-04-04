@@ -97,7 +97,7 @@
 * 96: You already know `<param>`.
 * 97: `<target>` was defeated by `<actor>`.
 * 98: You obtain a `<param>` from `<target>`.
-* 99: `<actor>`>``<target>`: `<param>`, `<param>`
+* 99: `<actor>`>`<target>`: `<param>`, `<param>`
 
 ---
 
