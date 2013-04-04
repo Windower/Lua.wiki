@@ -1,0 +1,1 @@
+"Stagger" animation, like the monster taking a step back or whatever. This seems to be pretty consistent within a monster. It is interesting to note that it appears with Category:7 messages for magic WSs and Category:3 messages for physical WSs.  
