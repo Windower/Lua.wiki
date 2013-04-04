@@ -1,4 +1,4 @@
-* 0: dummy
+* 0: `<no message>`
 * 1: `<actor>` hits `<target>` for `<number>` points of damage.
 * 2: `<actor>` casts `<spell>`. `<target>` takes `<number>` points of damage.
 * 3: `<actor>` starts casting `<spell>`.
