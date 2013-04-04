@@ -1,3 +1,5 @@
+Damage is in targets/actions/param
+
 targets/actions/message  
 352 - regular hit  
 353 - crit  
