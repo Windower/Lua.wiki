@@ -6,7 +6,7 @@ Category represents the type of this action.  The possible values are as follows
 * [[5: Finish Using Item|event_action/category/5]]    
 * [[6: Use Job Ability|event_action/category/6]]  
 * [[7: Begin Weaponskill|event_action/category/7]]  
-* [[8: Begin or Finish Spell Casting|event_action/category/8]]  
+* [[8: Begin Spell Casting/Casting Interrupted|event_action/category/8]]  
 * [[9: Begin Using Item/Item Interrupted|event_action/category/9]]  
 * [[11: Monster End TP Move|event_action/category/11]]  
 * [[12: Begin Ranged Attack|event_action/category/12]]  
