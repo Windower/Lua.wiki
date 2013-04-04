@@ -1,1 +1,0 @@
-This is 0 for attacks and abilities that do not have an additional status effect.  
