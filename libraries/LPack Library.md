@@ -71,7 +71,7 @@ The incoming `0x017` packet has incoming chat information. The following lists i
 | Bytes | Type | Description |
 |:---|:---|:---|
 | ` 1- 4` | `int` | Header |
-| ` 5- 5` | `unsigned char` | Chat mode (say, tell, shout, etc. |
+| ` 5- 5` | `unsigned char` | Chat mode (say, tell, shout, etc.) |
 | ` 6- 6` | `bool` | `true` if GM, `false` otherwise |
 | ` 7- 8` | `unsigned short` | Zone ID (needs to be there for yells) |
 | ` 9-24` | `char[16]` | Sender Name |
