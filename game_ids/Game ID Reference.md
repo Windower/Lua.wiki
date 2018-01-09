@@ -148,7 +148,6 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
 | `10` | Great Katana |
 | `11` | Club |
 | `12` | Staff |
-
 | `25` | Archery |
 | `26` | Marksmanship |
 | `27` | Throwing |
@@ -170,7 +169,6 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
 | `43` | Blue Magic |
 | `44` | Geomancy |
 | `45` | Handbell |
-
 | `48` | Fishing |
 | `49` | Woodworking |
 | `50` | Smithing |
@@ -193,39 +191,7 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
 | `5` | Satchel |
 | `6` | Sack |
 
-
 ## Buff IDs
-
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
   - :!:
   - :!:
   - :!:
@@ -233,39 +199,7 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
   - :!:
   - ...
 
-
 ## Zone ID
-
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
-  - :!:
   - :!:
   - :!:
   - :!:

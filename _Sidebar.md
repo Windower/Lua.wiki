@@ -5,3 +5,5 @@
   * [[Functions]]
   * [[Libraries]]
 * [[Game ID Reference]]
+  * [[Message IDs]]
+  * [[Additional Effect IDs]]
