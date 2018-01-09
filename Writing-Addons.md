@@ -1,36 +1,36 @@
-Writing your own Lua addon comes with a few pitfalls. While anyone is free to try it, if you really are not at all familiar with programming, you may wanna put in a suggestion for it to someone else. First of all, you can always find help with that particular topic on the Windower [IRC channel](irc://ffochat.com/windower) or [forums](http://forums.windower.net/forum/50-windower-support/).
+Writing your own Lua addon comes with a few pitfalls. While anyone is free to try it, if you really are not at all familiar with programming, you may wanna put in a suggestion for it to someone else. First of all, you can always find help with that particular topic on the Windower [Discord](https://discord.gg/v6pk6uy) or [FFXIAH forums](http://www.ffxiah.com/forum/group/11/windower).
 
 ## Infrastructure
 
 ### GitHub
 
-The first thing you need to do is learn to use GitHub. There is a decent [client](http://windows.github.com/ for Windows) available, which will make life easier if you want to develop an addon. (If, for some reason, you wanna develop them on Linux, the git command line tool is quite helpful and easy to use, but this guide will not go into depth on how to use it).
+The first thing you need to do is learn to use GitHub. [GitHub Desktop](https://desktop.github.com) is the official client for Windows and MacOS, and will make life easier if you want to develop an addon. (If, for some reason, you want to develop addons on Linux, the git command line tool is quite helpful and easy to use, but this guide will not go into depth on how to use it).
 
 If you haven't used Git before, here is the rough idea of how it works:
 
 1. The main Windower repository contains every addon that has been published officially. It's the repository the Windower launcher reads from and downloads missing and updated files from.
 2. You cannot push changes to this repository yourself. Instead you have to fork the repository, i.e. make a copy of it and change/add/remove whatever you think needs to be done in there. This includes making new addons.
 3. Once you've made your changes (like a new addon), you need to issue a pull request on GitHub.
-4. One of the Windower people will merge your changes, assuming they check out and meet all the requirements (see below).
+4. A Windower developer will merge your changes, assuming they check out and meet all the requirements (see below).
 
-This is the development process for any GitHub project you don't have direct access to. For further information, check out the respective help entries for the [fork](https://help.github.com/articles/fork-a-repo) and [pull request](https://help.github.com/articles/using-pull-requests) processes for a more in-depth guide on how each of them works.
+This is the development process for any GitHub project to which you don't have direct access. For further information, check out the respective help entries for the [fork](https://help.github.com/articles/fork-a-repo) and [pull request](https://help.github.com/articles/using-pull-requests) processes for a more in-depth guide on how each of them works.
 
 ### Addons
 
-Addons also have a certain infrastructure they need to adhere to. Assuming an addon named 'SomeName', the file structure should look like this:
+Addons also have a certain infrastructure they need to adhere to. Assuming an addon named **SomeName**, the file structure should look like this:
 ```
 Windower/addons/somename/data/settings.xml
 Windower/addons/somename/somename.lua
 Windower/addons/somename/readme.md
 ```
 
-In this case `Windower/addons/somename/` is the root directory of the addon. The data directory is optional. Everything in there will be downloaded once, but not overwritten by future updates. As such, it's ideal for any kind of user data, such as settings, although a settings file is not required either. More on settings and how to use them later.
+In this case, `Windower/addons/somename/` is the root directory of the addon. The data directory is optional. Everything in the data directory will be downloaded once, but not overwritten by future updates. As such, it's ideal for any kind of user data, such as settings, although a settings file is not required either. More on settings and how to use them later.
 
-If you have any scripts or static data files you want to use in your addon, which also may update over time, they go in the addon's root directory.
+Any scripts or static data files for your addon that may require updates over time should go in the addon's root directory.
 
 ### Libraries
 
-Sometimes (read: always) you will want to use other libraries to make your coding life a bit easier. There are two ways to handle those. If you think they are specific to your own problem/addon, they should be placed in the addon's root directory. If you think that more people and other addons might benefit from them, place them in the `Windower/addon/libs/` directory. LuaCore will look in the addon's root directory first, the in the general libs directory.
+Whenever possible, you will want to use other libraries to make your coding life a bit easier. There are two ways to handle those. If you think they are specific to your own problem/addon, they should be placed in the addon's root directory. If you think that more people and other addons might benefit from them, place them in the `Windower/addon/libs/` directory. LuaCore looks first in the addon's root directory, and then in the general libs directory.
 
 If you are unsure about licensing issues with external libraries, you might wanna contact someone at Windower headquarters during their business hours.
 
@@ -65,22 +65,25 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-Replace &lt;year&gt;, &lt;your name&gt; and &lt;addon name&gt; with the respective values. Every addon needs this BSD license disclaimer or the code won't be accepted.
+Replace `<year>`, `<your name>`; and `<addon name>` with the respective values. Addons that do not contain the BSD license will not be accepted into the Lua repository.
 
 ## Addon setup
 
-This guide will not go into depth about how to actually write an addon. For that, there's [this guide](http://forums.windower.net/topic/21924-lua-guide-for-programmers). This section will merely detail how addons should be set up, to use some of the common features users expect from plugins, and that should produce clean code that others can look at and maintain.
+This guide will not go into depth about how to actually write an addon. For that, there's [this guide](http://forums.windower.net/topic/21924-lua-guide-for-programmers). This section will merely detail how addons should be set up, to use some of the common features users expect from addons, and that should produce clean code that others can look at and maintain.
 
-Note that for this guide, we will use a sample plugin with the name SomeName.
+Note that for this guide, we will use a sample plugin with the name **SomeName**.
 
 ### Information
 
 Some libraries may use certain information about an addon to make them more detailed or efficient. All information about the addon that a library could care about goes in the `_addon` global variable.
 
 ```lua
-_addon = {}
 _addon.name = 'SomeName'
-_addon.version = '3.141592'
+_addon.author = 'YourName'
+_addon.version = '3.1.4.1592'
+_addon.command = 'sn'
+_addon.commands = {'some', 'extra', 'commands',}
+_addon.language = 'english'
 ```
 
 ### Commands
@@ -90,23 +93,12 @@ To communicate with an addon, you need to enter commands in the command line som
 //lua command somename command arg1 arg2 arg3
 ```
 
-This, however, is not very convenient to write. Instead, you will want people to be able to use it with a shortcut. You can create that shortcut with the following:
-```lua
--- Constructor
-function event_load()
-	send_command('alias somename lua command somename')
-	send_command('alias sn somename')
-end
+This, however, is not very convenient to write. For that, you should define either `_addon.command` for a single command or `_addon.commands` for multiple commands. This registers the commands and automatically unregister them when the addon is unloaded.
+
+Then players can use the following, which will have the same effect as the line above (where `cmd` is the registered command):
+
 ```
-
-Now users only need to type `sn command arg1 arg2` (or `somename command arg1 arg2`) and it will expand into `lua command somename command arg1 arg2`. For completeness, you will also want to unalias that when the plugin unloads:
-
-```lua
--- Destructor
-function event_unload()
-	send_command('unalias somename')
-	send_command('unalias sn')
-end
+//cmd arg1 arg2 arg3
 ```
 
 ## Libraries
@@ -115,96 +107,96 @@ Lua itself is very minimalistic in design. It offers very little functionality o
 
 ### Tables
 
-Since tables are Lua's only (proper) data structure, handling them becomes essential. Sadly, this is also very complex. Many times we need to iterate through a loop to do something to it: find elements, transform elements, count the number of elements, slice a certain range of elements, find the right key that points to an element, etc. To use tables more efficiently to that end, there's the `tablehelper` library, that introduces many of those features. To load it, simply type `require 'tablehelper'` at the top of your file.
+Since tables are Lua's only (proper) data structure, handling them becomes essential. Sadly, this is also very complex. Many times we need to iterate through a loop to do something to it: find elements, transform elements, count the number of elements, slice a certain range of elements, find the right key that points to an element, etc. To use tables more efficiently to that end, there's the `tables` library, that introduces many of those features. To load it, simply type `require('tables')` at the top of your file.
 
 It will not only introduce many functions, but also a new table constructor. Here is an extended example in pure Lua:
 ```lua
-t = {6, 2, 5}			-- Defines a table with three elements
-table.sort(t)			-- Sorts them in place: t == {2, 5, 6}
-print(t[#t])			-- Prints the last element: 6
-t[#t+1] = 7			-- Appends the element 7 to the end of the list: t == {2, 5, 6, 7}
-t2 = {3, 2, 1, 0, -1}		-- Creates a new table
-for _, val in ipairs(t2) do	-- Iterates through the new table
-	t[#t+1] = val		-- Appends the next element to t
-end				-- Result: t == {2, 5, 6, 7, 3, 2, 1, 0, -1}
-start = 3			-- Start slicing index
-finish = 6			-- End slicing index
-t3 = {}				-- Creates a new table
+t = {6, 2, 5}					-- Defines a table with three elements
+table.sort(t)					-- Sorts them in place: t == {2, 5, 6}
+print(t[#t])					-- Prints the last element: 6
+t[#t+1] = 7						-- Appends the element 7 to the end of the list: t == {2, 5, 6, 7}
+t2 = {3, 2, 1, 0, -1}			-- Creates a new table
+for _, val in ipairs(t2) do		-- Iterates through the new table
+	t[#t+1] = val				-- Appends the next element to t
+end								-- Result: t == {2, 5, 6, 7, 3, 2, 1, 0, -1}
+start = 3						-- Start slicing index
+finish = 6						-- End slicing index
+t3 = {}							-- Creates a new table
 for key, val in ipairs(t) do	-- Iterates through t
-	if key >= start and	-- If they key is in slicing range...
+	if key >= start and			-- If they key is in slicing range...
 	key <= finish then
-		t3[#t3+1] = val	-- ... appends value to t3
+		t3[#t3+1] = val			-- ... appends value to t3
 	end
-end				-- Result: t3 == {6, 7, 3, 2}
+end								-- Result: t3 == {6, 7, 3, 2}
 
 -- Prints the result:
 table.sort(t3)
 print(table.concat(t3, ', '))	-- Result: "2, 3, 6, 7"
 ```
 
-The `tablehelper` library introduces T-tables, which aren't any different from regular tables, but allow direct indexing of table methods. This, along with the numerous helper functions, turns the above code into this:
+The `tables` library introduces T-tables, which aren't any different from regular tables, but allow direct indexing of table methods. This, along with the numerous helper functions, turns the above code into this:
 ```lua
-t = T{6, 2, 5}			-- Defines a T-table with three elements
-t:sort()			-- Sorts them in place: t == T{2, 5, 6}
-print(t:last())			-- Prints the last element: 6
-t:append(7)			-- Appends the element 7 to the end of the list: t == T{2, 5, 6, 7}
-t2 = T{3, 2, 1, 0, -1}		-- Creates a new T-table
-t:extend(t2)			-- Adds all elements of t2 to t: t == T{2, 5, 6, 7, 3, 2, 1, 0, -1}
-start = 3			-- Start slicing index
-finish = 6			-- End slicing index
-t3 = t:slice(start, finish)	-- Returns a table slice of t: t3 == T{6, 7, 3, 2}
+t = T{6, 2, 5}					-- Defines a T-table with three elements
+t:sort()						-- Sorts them in place: t == T{2, 5, 6}
+print(t:last())					-- Prints the last element: 6
+t:append(7)						-- Appends the element 7 to the end of the list: t == T{2, 5, 6, 7}
+t2 = T{3, 2, 1, 0, -1}			-- Creates a new T-table
+t:extend(t2)					-- Adds all elements of t2 to t: t == T{2, 5, 6, 7, 3, 2, 1, 0, -1}
+start = 3						-- Start slicing index
+finish = 6						-- End slicing index
+t3 = t:slice(start, finish)		-- Returns a table slice of t: t3 == T{6, 7, 3, 2}
 
 -- Prints the result:
 print(t3:sort():concat(', '))	-- Result: "2, 3, 6, 7"
 ```
 
-The full set of T-table functions, along with their documentation, can be found [here](https://github.com/Windower/Lua/blob/master/addons/libs/tablehelper.lua).
+The full set of T-table functions, along with their documentation, can be found [here](https://github.com/Windower/Lua/blob/live/addons/libs/tables.lua).
 
 ### Strings
 
-Same as tables, strings were amended significantly. To use this library, type `require 'stringhelper'`. Here are some examples:
+Same as tables, strings were amended significantly. To use this library, type `require('strings')`. Here are some examples:
 
 ```lua
 str = '   This is a test string.'
-str = str:trim()			-- Removes leading and trailing whitespaces
-for c in str:it() do			-- Iterates over every character in the string
-	print(c)			-- Prints every character on a single line
+str = str:trim()					-- Removes leading and trailing whitespaces
+for c in str:it() do				-- Iterates over every character in the string
+	print(c)						-- Prints every character on a single line
 end
 
 if str:startswith('Bla') then
-	-- This will not be executed
+									-- This will not be executed
 elseif str:endswith('ng.') then
-	print(str:at(3))		-- Will print the third character in the string: 'i'
+	print(str:at(3))				-- Will print the third character in the string: 'i'
 end
 
-print(str:slice(2, 6))			-- Returns characters 2 through 6: 'his i'
-print(str:slice(10))			-- Returns every character starting from position 10: ' test string.'
-print(str:slice(1, -4))			-- Returns everything until the fourth from last: 'This is a test stri'
-print(str:slice(-10))			-- Returns everything from the tenth from last: 'st string.'
+print(str:slice(2, 6))				-- Returns characters 2 through 6: 'his i'
+print(str:slice(10))				-- Returns every character starting from position 10: ' test string.'
+print(str:slice(1, -4))				-- Returns everything until the fourth from last: 'This is a test stri'
+print(str:slice(-10))				-- Returns everything from the tenth from last: 'st string.'
 
 print(str:enclose('</', '>'))		-- Encloses the string in the provided strings
 
 str = '/a/b/c/'
 print(str:split('/'):concat(', '))	-- Splits the tokens by '/', ignores empty strings.
-					-- Joins them again by ', ': 'a, b, c'
+									-- Joins them again by ', ': 'a, b, c'
 
 str = '8'
-print(str:zfill(3))			-- Fills with leading zeroes, until a max length of 3: '008'
-names = {'this', 'that', what'}
+print(str:zfill(3))					-- Fills with leading zeroes, until a max length of 3: '008'
+names = {'this', 'that', 'what'}
 if str:isin(names) then
-	-- names does not contain str
+									-- names does not contain str
 elseif str:isin('2', '4', '8', '16')
-	-- str found in the provided list, will be executed
+									-- str found in the provided list, will be executed
 	print(('success!'):upper())
 end
 ```
 
 ### Files
 
-File input/output was also facilitated with the `filehelper` library. Unlike the previous two, you can't just require this module, because it doesn't modify any global namespaces like tables and strings. Instead you need to load it by assigning it to a variable, like this:
+File input/output was also facilitated with the `files` library. Unlike the previous two, you can't just require this module, because it doesn't modify any global namespaces like tables and strings. Instead you need to load it by assigning it to a variable, like this:
 
 ```lua
-local files = require 'filehelper'
+local files = require('files')
 
 local f = files.new('test.txt')
 
@@ -216,7 +208,7 @@ f:exists()
 lines = f:readlines()
 lines2 = files.readlines('test.txt')
 
-require 'tablehelper'
+require('tables')
 
 if lines:equals(lines2) then
 	lines2:append('last line')
@@ -226,31 +218,31 @@ end
 
 ### Logging
 
-The logging module, called `logger`, is one of the few libraries that can be modified with a settings file. The file called logger.xml contains settings to provide a regular log color, an error color, a warning color and a notice color. Using those functions to print will usually output into the chatlog directly (except for `flog`, which always prints to file), unless `logtofile` in the settings is set to `true`.
+The logging module, called `logger`, is one of the few libraries that can be modified with a settings file. The file called `logger.xml` contains settings to provide a regular log color, an error color, a warning color and a notice color. Using those functions to print will usually output into the chatlog directly (except for `flog`, which always prints to file), unless `logtofile` in the settings is set to `true`.
 
 It introduces the following functions into the global namespace:
 ```lua
-log(a, b, c, ...)			-- Prints all provided variables
-error(a, b, c, ...)			-- Like log, prefixed with 'Error: ' in the specified color
-warning(a, b, c, ...)			-- Like log, prefixed with 'Warning: ' in the specified color
-notice(a, b, c, ...)			-- Like log, prefixed with 'Notice: ' in the specified color
-flog(f, a, b, c, ...)			-- Like log, but always to file
-					-- Will print to the specified defaultfile if f is set to nil
+log(a, b, c, ...)		-- Prints all provided variables
+error(a, b, c, ...)		-- Like log, prefixed with 'Error: ' in the specified color
+warning(a, b, c, ...)	-- Like log, prefixed with 'Warning: ' in the specified color
+notice(a, b, c, ...)	-- Like log, prefixed with 'Notice: ' in the specified color
+flog(f, a, b, c, ...)	-- Like log, but always to file
+						-- Will print to the specified defaultfile if f is set to nil
 
-table.print(t)				-- Prints a table into one line
-table.vprint(t)				-- Prints a table in a vertical format with proper indentation
+table.print(t)			-- Prints a table into one line
+table.vprint(t)			-- Prints a table in a vertical format with proper indentation
 ```
 
 If the global `_addon.name` variable is set, it will prefix all log messages with that value, so it's obvious which addon the print came from.
 
 ### Settings loader
 
-The module to handle settings management is called `config`. Like the file helper, it has to be loaded into a variable to be accessed. `config` can be called with a file name, but if omitted it will search for a `settings.xml` or `settings.json` is in the `data/` directory. This file will be loaded permanently (unless overwritten) during the addon's runtime and settings can be saved to file again with it.
+The module to handle settings management is called `config`. Like the file helper, it has to be loaded into a variable to be accessed. `config` can be called with a file name, but if omitted it will search for `settings.xml` in the `data/` directory. This file will be loaded permanently (unless overwritten) during the addon's runtime and settings can be saved to file again with it.
 
 Using a settings file should *not* be a replacement for default settings. These should always be hardcoded into the addon. Below is a complete example that assumes a `settings.xml` (with settings for variables `mode`, `color` and `size`) in the `data/` directory:
 ```lua
-require 'tablehelper'
-config = require 'config'
+require('tables')
+config = require('config')
 
 local defaults = T{}
 defaults.mode = 'a'
@@ -268,7 +260,7 @@ settings.size = 3.0
 settings:save('all')		-- Saves these settings for all characters
 
 settings.size = 2.5
-settings:save()			-- Saves settings for the current character only
+settings:save()				-- Saves settings for the current character only
 ```
 
 This would create the following XML (assuming character name Xcloudseferotx):
@@ -280,9 +272,9 @@ This would create the following XML (assuming character name Xcloudseferotx):
 		<color>blue</color>
 		<size>3.0</size>
 	</global>
-	<xcloudseferotx>
+	<Xcloudseferotx>
 		<size>2.5</size>
-	</xcloudseferotx>
+	</Xcloudseferotx>
 </settings>
 ```
 
@@ -353,20 +345,20 @@ Another useful global namespace that was mentioned before is `_addon`, where add
 
 Lua's metatables dictate table behavior, and as such the behavior of all objects except for primitives (boolean, numbers, strings). Metatables contain settings about the namespace, and how objects with that metatable should react to certain operators. As such, it's also used to overload operators. Metatables themselves are just regular tables that contain certain keys. That's why they can be stored in and passed as variables like any other data type.
 
-As an example, in the `tablehelper` module, the addition operator was overloaded to allow combining tables:
+As an example, in the `tables` module, the addition operator was overloaded to allow combining tables:
 ```lua
 
 function table.extend(t1, t2)
 	-- Code to merge tables
 end
 
-mt = {__add = table.extend}		-- This is the definition of the metatable
+mt = {__add = table.extend}			-- This is the definition of the metatable
 t1 = setmetatable({1,2,3}, mt)
 t2 = setmetatable({4,5,6}, mt)
-t = t1 + t2				-- t now contains {1,2,3,4,5,6}
+t = t1 + t2							-- t now contains {1,2,3,4,5,6}
 ```
 
-This can be used for a number of interesting hacks. For example, you can overload the `__index` operator, which tells the interpreter in which namespace to look when indexing the variable. This is used to emulate the string behavior for tables in the `tablehelper` module, so table can be accessed like strings. Excerpt from the code:
+This can be used for a number of interesting hacks. For example, you can overload the `__index` operator, which tells the interpreter in which namespace to look when indexing the variable. This is used to emulate the string behavior for tables in the `tablesr` module, so table can be accessed like strings. Excerpt from the code:
 ```lua
 -- Constructor for T-tables.
 -- t = T{...} for explicit declaration.
@@ -392,11 +384,11 @@ Due to its nature to modify behavior, this is what is needed to emulate object i
 
 People familiar with functional programming know how powerful it can be when used correctly. This section will not discuss (or even advocate) functional programming in itself, but some techniques that resulted from it and are commonly used in functional programming languages, and increasingly outside of such.
 
-The functional library is called `functools` and loads its functions into various namespaces. Among others, it modifies the `string` and `table` namespace, and adds a `boolean` and `functools` namespace.
+The functional library is called `functions` and loads its functions into various namespaces. Among others, it modifies the `string` and `table` namespace, and adds a `boolean` and `functions` namespace.
 
 #### Map, Filter, Reduce
 
-Three of the most well-known functional techniques to operate on lists or list-like structures (any iterable) are the map, filter and reduce functions (excerpt from the `functools` module):
+Three of the most well-known functional techniques to operate on lists or list-like structures (any iterable) are the map, filter and reduce functions (excerpt from the `functions` module):
 ```lua
 -- Applies function fn to all elements of the table and returns the resulting table.
 function table.map(t, fn)
@@ -440,27 +432,27 @@ odd_mult = odd:reduce(math.mult)	-- Where math.mult(x,y) == x*y
 As with all languages that treat functions as first-class objects, it's possible to operate on functions themselves. This allows for some handy shortcuts. For example, we can partially apply a function to a number of arguments. For example, if we wanted to add 10 to every number in a table, and then append '!' to every word in a sentence, we could do this:
 ```lua
 t = {1,2,3,4,5}
-t:map(functools.apply(math.sum, 10))			-- Where math.sum adds two numbers
+t:map(functions.apply(math.sum, 10))			-- Where math.sum adds two numbers
 -- Outputs: {11, 12, 13, 14, 15}
 
 t = ('this is sparta'):split(' ')
-t:map(functools.endapply(concat, '!')):sconcat()	-- Where concat concatenates two strings
+t:map(functions.endapply(concat, '!')):sconcat()	-- Where concat concatenates two strings
 -- Outputs: "this! is! sparta!"
 ```
 
 Similarly, we can pipe function output from one function to another:
 ```lua
 names = T{'AIKAR', 'AZARIL', 'CLIFF', 'STARHAWK', 'TAJ'}
-names:map(functools.pipe(string.ucfirst, string.lower))
+names:map(functions.pipe(string.ucfirst, string.lower))
 -- Outputs: {'Aikar', 'Azaril', 'Cliff', 'Starhawk', 'Taj'}
 ```
 
-`functools.pipe(fn1, fn2)(...)` is equivalent to `fn1(fn2(...))`, meaning the functions are applied right-to-left. As such it corresponds to the mathematical definition of function composition.
+`functions.pipe(fn1, fn2)(...)` is equivalent to `fn1(fn2(...))`, meaning the functions are applied right-to-left. As such it corresponds to the mathematical definition of function composition.
 
 Unfortunately, using these methods can get ugly when combined:
 ```lua
 t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
-functools.pipe(string.char, functools.pipe(table.unpack, functools.endapply(table.filter, math.even)))(t)
+functions.pipe(string.char, functions.pipe(table.unpack, functions.endapply(table.filter, math.even)))(t)
 -- Outputs: BDFHJLNPRTVXZ
 ```
 
@@ -484,7 +476,7 @@ names:map(string.ucfirst..string.lower)
 
 This deserves special mention, because the function string.ucfirst..string.lower is perfectly suited to create character-names in the ingame format, which has all letters in lower case except the first, which is always in upper case. This is useful for name comparison, since that is case-sensitive.
 
-And finally, there's function negation, used with `functools.negate`, which can be used with the unary minus operator. This can be useful to reverse a filter, for example:
+And finally, there's function negation, used with `functions.negate`, which can be used with the unary minus operator. This can be useful to reverse a filter, for example:
 ```lua
 t = T{1,2,3,4,5,6,7,8}
 evens = t:filter(math.even)

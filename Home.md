@@ -8,14 +8,14 @@ Windower now features Lua integration, allowing anyone to write scripts and addo
 
 ## Getting Started
 
-First of all, you will need to familiarize yourself with Lua and how to get your project running. Archon has put together a great guide for programmers who are switching over to Lua which can be found here: [A Windower/Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers/page__pid__218985#entry218985). For a more broad introduction to Lua, consider reading a [Lua Tutorial](http://lua-users.org/wiki/TutorialDirectory) and the [Lua Reference Manual](http://www.lua.org/manual/5.2/) .
+First of all, you will need to familiarize yourself with Lua and how to get your project running. Arcon has put together a great guide for programmers who are switching over to Lua which can be found here: [A Windower/Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers/page__pid__218985#entry218985). For a more broad introduction to Lua, consider reading a [Lua Tutorial](http://lua-users.org/wiki/TutorialDirectory) and the [Lua Reference Manual](http://www.lua.org/manual/5.2/) .
 
 Next you'll want to try and get some code running! There are lots of examples to get ideas from in the [source repository](https://github.com/Windower/Lua). A Windower-specific addon guide can be found [here](https://github.com/Windower/Lua/wiki/Writing-Addons), which introduces how plugins should be created and what tools are available for addon developers.
 
 ### Using Lua Scripts
-Lua scripts are similar to the files that are currently run via the //exec windower command.  Instead of just executing commands, though, Lua scripts are capable of their own logic and decision making. Once a Lua script finishes running, it is unloaded.
+Lua scripts are similar to the files that are currently run via the `//exec` windower command.  Instead of just executing commands, though, Lua scripts are capable of their own logic and decision making. Once a Lua script finishes running, it is unloaded.
 
-You can run lua scripts via the //lua exec command.  For example, if you have a Lua script named scripts/test.lua, you would run it by typing:
+You can run lua scripts via the `//lua exec` command.  For example, if you have a Lua script named scripts/test.lua, you would run it by typing:
 
 `//lua exec test`
 
@@ -23,13 +23,13 @@ or:
 
 `//lua e test`
 
-As implied above, these files belong in the Windower4/scripts folder.
+As implied above, these files belong in the `Windower4/scripts` folder.
 
 
 ### Using Lua Addons
 Lua addons are similar to Windower Plugins, in that they are loaded once and continue to remain active, acting upon events and commands.
 
-You can load Lua addons via the //lua load command, similar to plugins.  For example, if you had an addon named addons/test/test.lua, you would load it by typing:
+You can load Lua addons via the `//lua load` command, similar to plugins.  For example, if you had an addon named `addons/test/test.lua`, you would load it by typing:
 
 `//lua load test`
 
@@ -37,7 +37,7 @@ or:
 
 `//lua l test`
 
-These files live within the Windower4/addons directory. Each addon needs a directory corresponding to its name which should also include a readme describing your module.
+These files live within the `Windower4/addons` directory. Each addon needs a directory corresponding to its name which should also include a readme describing your module.
 
 
 ## Developer tools
