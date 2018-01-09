@@ -9,21 +9,21 @@ The `act` parameter is a table containing the action information.  The structure
   * `actor_id` *int*<br>The ID belonging to the person performing the action. In the case of an attack, this would be the attacker.
   * `target_count` *int*<br>Number of targets.
   * `category` *int*
-    * `01`: [[Melee attack|Category 01]]
-    * `02`: [[Finish ranged attack|Category 02]]
-    * `03`: [[Finish weapon skill|Category 03]]
-    * `04`: [[Finish spell casting|Category 04]]
-    * `05`: [[Finish item use|Category 05]]
-    * `06`: [[Use job ability|Category 06]]
-    * `07`: [[Begin weapon skill or TP move|Category 07]]
-    * `08`: [[Begin spell casting or interrupt casting|Category 08]]
-    * `09`: [[Begin item use or interrupt usage|Category 09]]
+    * `01`: [[Melee attack|Action Category 01]]
+    * `02`: [[Finish ranged attack|Action Category 02]]
+    * `03`: [[Finish weapon skill|Action Category 03]]
+    * `04`: [[Finish spell casting|Action Category 04]]
+    * `05`: [[Finish item use|Action Category 05]]
+    * `06`: [[Use job ability|Action Category 06]]
+    * `07`: [[Begin weapon skill or TP move|Action Category 07]]
+    * `08`: [[Begin spell casting or interrupt casting|Action Category 08]]
+    * `09`: [[Begin item use or interrupt usage|Action Category 09]]
     * `10`: **Unknown** -- Probably was intended to be the "readies" messages for JAs, which was unnecessary because they are instant.
-    * `11`: [[Finish TP move|Category 11]]
-    * `12`: [[Begin ranged attack|Category 12]]
-    * `13`: [[Pet completes ability/WS|Category 13]]
-    * `14`: [[Unblinkable job ability|Category 14]]
-    * `15`: [[Some RUN job abilities|Category 15]]
+    * `11`: [[Finish TP move|Action Category 11]]
+    * `12`: [[Begin ranged attack|Action Category 12]]
+    * `13`: [[Pet completes ability/WS|Action Category 13]]
+    * `14`: [[Unblinkable job ability|Action Category 14]]
+    * `15`: [[Some RUN job abilities|Action Category 15]]
   * `param` *int*<br>A parameter passed usually to further identify the type of action, such as spell/ability ID.
   * `unknown` *int*<br>Related to cast animations; not fully understood.
   * `recast` *int*<br>Spell recast time.
