@@ -1,12 +1,12 @@
 This page lists Windower-specific functions available through Lua. All of them are restricted to the `windower` table and will be accessed through it. The following is a listing for all available functions *directly* inside the `windower` table. For further nested packets, see one of these pages:
 
   * [[FFXI|FFXI Functions]] - FFXI-related functions
-  * [[.:Text:]] - Functions that create and modify text objects
-  * [[.:Prim:]] - Functions that create and modify primitives
-  * [[.:Packets:]] - Functions that inject packets
-  * [[.:Regex:]] - Regex related functions
-  * [[.:Console:]] - Functions regarding the Windower console
-  * [[.:Chat:]] - Functions regarding the FFXI chat input
+  * [[Text|Text Functions]] - Functions that create and modify text objects
+  * [[Prim|Image Primitive Functions]] - Functions that create and modify image primitives
+  * [[Packets|Packet Functions]] - Functions that inject packets
+  * [[Regex|Regex Functions]] - Regex related functions
+  * [[Console|Console Functions]] - Functions regarding the Windower console
+  * [[Chat|Chat Functions]] - Functions regarding the FFXI chat input
 
 An honorable mention go to `print`, which is exposed globally. It's the same as Lua's internal `print`, but it will output to the Windower console.
 
