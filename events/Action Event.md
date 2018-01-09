@@ -6,31 +6,31 @@ end)
 
 The `act` parameter is a table containing the action information.  The structure is as follows:  
 
-  * `actor_id` *int* - The ID belonging to the person performing the action. In the case of an attack, this would be the attacker.
-  * `target_count` *int* - Number of targets.
+  * `actor_id` *int*<br>The ID belonging to the person performing the action. In the case of an attack, this would be the attacker.
+  * `target_count` *int*<br>Number of targets.
   * `category` *int*
-    - `01`: [[Melee attack|Category 01]]
-    - `02`: [[Finish ranged attack|Category 02]]
-    - `03`: [[Finish weapon skill|Category 03]]
-    - `04`: [[Finish spell casting|Category 04]]
-    - `05`: [[Finish item use|Category 05]]
-    - `06`: [[Use job ability|Category 06]]
-    - `07`: [[Begin weapon skill or TP move|Category 07]]
-    - `08`: [[Begin spell casting or interrupt casting|Category 08]]
-    - `09`: [[Begin item use or interrupt usage|Category 09]]
-    - `10`: **Unknown** -- Probably was intended to be the "readies" messages for JAs, which was unnecessary because they are instant.
-    - `11`: [[Finish TP move|Category 11]]
-    - `12`: [[Begin ranged attack|Category 12]]
-    - `13`: [[Pet completes ability/WS|Category 13]]
-    - `14`: [[Unblinkable job ability|Category 14]]
-    - `15`: [[Some RUN job abilities|Category 15]]
-  * `param` *int* - A parameter passed usually to further identify the type of action, such as spell/ability ID.
-  * `unknown` *int* - Related to cast animations; not fully understood.
-  * `recast` *int* - Spell recast time.
-  * `targets` *array* - Contains all targets affected by the action, each consisting of the following values:
-      * `id` *int* - The ID of the target that was affected.
-      * `action_count` *int* - The number of actions directed at that target. In the case of a melee round, this would be the number of attacks in that round.
-      * `actions` *array* - Contains all actions performed on a single target (with ID `id`).
+    * `01`: [[Melee attack|Category 01]]
+    * `02`: [[Finish ranged attack|Category 02]]
+    * `03`: [[Finish weapon skill|Category 03]]
+    * `04`: [[Finish spell casting|Category 04]]
+    * `05`: [[Finish item use|Category 05]]
+    * `06`: [[Use job ability|Category 06]]
+    * `07`: [[Begin weapon skill or TP move|Category 07]]
+    * `08`: [[Begin spell casting or interrupt casting|Category 08]]
+    * `09`: [[Begin item use or interrupt usage|Category 09]]
+    * `10`: **Unknown** -- Probably was intended to be the "readies" messages for JAs, which was unnecessary because they are instant.
+    * `11`: [[Finish TP move|Category 11]]
+    * `12`: [[Begin ranged attack|Category 12]]
+    * `13`: [[Pet completes ability/WS|Category 13]]
+    * `14`: [[Unblinkable job ability|Category 14]]
+    * `15`: [[Some RUN job abilities|Category 15]]
+  * `param` *int*<br>A parameter passed usually to further identify the type of action, such as spell/ability ID.
+  * `unknown` *int*<br>Related to cast animations; not fully understood.
+  * `recast` *int*<br>Spell recast time.
+  * `targets` *array*<br>Contains all targets affected by the action, each consisting of the following values:
+      * `id` *int*<br>The ID of the target that was affected.
+      * `action_count` *int*<br>The number of actions directed at that target. In the case of a melee round, this would be the number of attacks in that round.
+      * `actions` *array*<br>Contains all actions performed on a single target (with ID `id`).
           * `reaction` *int*
             * `1`: Evade
             * `2`: Parry
@@ -43,16 +43,16 @@ The `act` parameter is a table containing the action information.  The structure
             * `3`: Right kick
           * `effect` *int*
             * `2`: Critical Hit
-          * `stagger` *int* - Animation the target does when being hit. It appears with categories 3 and 7 as well (physical and magic WS respectively).
-          * `param` *int* - A specific parameter for this action. Typically the damage number or spell ID.
+          * `stagger` *int*<br>Animation the target does when being hit. It appears with categories 3 and 7 as well (physical and magic WS respectively).
+          * `param` *int*<br>A specific parameter for this action. Typically the damage number or spell ID.
           * `message` *int* _ A message to be displayed, given certain parameters. Refer to [[:lua:game_ids:messages|message IDs]] for a full reference.
-          * `unknown` *int* - **Unknown**
-          * `has_add_effect` *boolean* - `true` if there is an additional effect, `false` otherwise
-          * `add_effect_animation` *int* - ID of the animation. See [[:lua:game\_ids:additional_effects|here]] for a full reference.
-          * `add_effect_effect` *int* - 0 for attacks and abilities that do not have an additional status effect.
-          * `add_effect_param` *int* - Usually the damage dealt by the additional effect, including Skillchain damage for weapon skills.
-          * `add_effect_message` *int* - Message for the additional effect. See the [[:lua:game_ids:messages|message ID]] reference.
-          * `has_spike_effect` *boolean* - `true` if there is a spike effect, `false` otherwise.
+          * `unknown` *int*<br>**Unknown**
+          * `has_add_effect` *boolean*<br>`true` if there is an additional effect, `false` otherwise
+          * `add_effect_animation` *int*<br>ID of the animation. See [[:lua:game\_ids:additional_effects|here]] for a full reference.
+          * `add_effect_effect` *int*<br>0 for attacks and abilities that do not have an additional status effect.
+          * `add_effect_param` *int*<br>Usually the damage dealt by the additional effect, including Skillchain damage for weapon skills.
+          * `add_effect_message` *int*<br>Message for the additional effect. See the [[:lua:game_ids:messages|message ID]] reference.
+          * `has_spike_effect` *boolean*<br>`true` if there is a spike effect, `false` otherwise.
           * `spike_effect_animation` *int*
             * `1`: Blaze Spikes
             * `2`: Ice Spikes
@@ -65,5 +65,6 @@ The `act` parameter is a table containing the action information.  The structure
             * `63`: Counter
           * `spike_effect_effect` *int*
             * `2`: Critical hit
-          * `spike_effect_param` *int* - **Unknown**
-          * `spike_effect_message` *int* - Message for the spike effect. See the [[:lua:game_ids:messages|message ID]] reference.
+          * `spike_effect_param` *int*<br>**Unknown**
+          * `spike_effect_message` *int*<br>
+            * Message for the spike effect. See the [[:lua:game_ids:messages|message ID]] reference.

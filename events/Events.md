@@ -36,9 +36,9 @@ This will have the same effect since print takes an arbitrary number of argument
 The following is a list of all available events, as well as the arguments they provide. Some of them will take return values to modify their content.
 
 |  Name  |  Arguments  |  Return  |  Description  |
-| --- | --- | --- | --- |
-| `action` | - | *None* | General [[Action Event]] |
-| `action message` | - | *None* | General [[Action Message Event]] |
+|:--- |:--- |:--- |:--- |
+| `action` | *See details* | *None* | General [[Action Event]] |
+| `action message` | *See details* | *None* | General [[Action Message Event]] |
 | `load` |  *None*  |  *None*  | Triggers on addon load. |
 | `unload` |  *None*  |  *None*  | Triggers on addon unload. |
 | `login` |  *string* `name`  |  *None*  | Triggers on login. |
