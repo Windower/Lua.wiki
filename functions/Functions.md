@@ -94,7 +94,7 @@ Returns the currently set ingame chat filters.
 
 ### windower.get\_windower_settings()
 Returns a table of the user's Windower settings.  The structure is as follows:
-```json
+```
 {  
     x_res: int  
     y_res: int  
