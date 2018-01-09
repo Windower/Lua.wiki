@@ -1,1 +1,0 @@
-Still not entirely worked out, but this is the recast in seconds for spells when they are completed.

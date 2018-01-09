@@ -1,1 +1,0 @@
-actor_id is the mob ID of the player or mob that this action belongs to.  For example, if you are attacking a mob, this will be your mob ID.  When that mob attacks you, it will be the mob ID corresponding to that mob.

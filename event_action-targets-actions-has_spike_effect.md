@@ -1,1 +1,0 @@
-This will be `true` if the action had an associated spike effect, `false` if not.

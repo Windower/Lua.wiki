@@ -1,1 +1,0 @@
-This tends to be the damage dealt by the additional effect, including Skillchain damage for WSs.  

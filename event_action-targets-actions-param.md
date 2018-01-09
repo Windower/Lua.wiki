@@ -1,1 +1,0 @@
-param is the specific parameter for this action.  This is typically a damage number or a spell ID.
