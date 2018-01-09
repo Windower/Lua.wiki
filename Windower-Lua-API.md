@@ -31,6 +31,6 @@ x = 'string: %s, number: %d':format('foo', 42)
 
 ## API
 
-* [Events] - Events that are triggered and can be handled by addons
-* [Functions] - Functions provided by Windower
-* [Libraries] - Available libraries that can be included
+* [[Events]] - Events that are triggered and can be handled by addons
+* [[Functions]] - Functions provided by Windower
+* [[Libraries]] - Available libraries that can be included
