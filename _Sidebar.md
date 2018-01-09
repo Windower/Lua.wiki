@@ -3,3 +3,4 @@
 * [[Windower Lua API]]
   * [[Events]]
   * [[Functions]]
+  * [[Libraries]]
