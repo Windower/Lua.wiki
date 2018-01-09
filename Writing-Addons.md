@@ -111,43 +111,43 @@ Since tables are Lua's only (proper) data structure, handling them becomes essen
 
 It will not only introduce many functions, but also a new table constructor. Here is an extended example in pure Lua:
 ```lua
-t = {6, 2, 5}					-- Defines a table with three elements
-table.sort(t)					-- Sorts them in place: t == {2, 5, 6}
-print(t[#t])					-- Prints the last element: 6
-t[#t+1] = 7						-- Appends the element 7 to the end of the list: t == {2, 5, 6, 7}
-t2 = {3, 2, 1, 0, -1}			-- Creates a new table
-for _, val in ipairs(t2) do		-- Iterates through the new table
-	t[#t+1] = val				-- Appends the next element to t
-end								-- Result: t == {2, 5, 6, 7, 3, 2, 1, 0, -1}
-start = 3						-- Start slicing index
-finish = 6						-- End slicing index
-t3 = {}							-- Creates a new table
-for key, val in ipairs(t) do	-- Iterates through t
-	if key >= start and			-- If they key is in slicing range...
+t = {6, 2, 5}                   -- Defines a table with three elements
+table.sort(t)                   -- Sorts them in place: t == {2, 5, 6}
+print(t[#t])                    -- Prints the last element: 6
+t[#t+1] = 7                     -- Appends the element 7 to the end of the list: t == {2, 5, 6, 7}
+t2 = {3, 2, 1, 0, -1}           -- Creates a new table
+for _, val in ipairs(t2) do     -- Iterates through the new table
+	t[#t+1] = val               -- Appends the next element to t
+end                             -- Result: t == {2, 5, 6, 7, 3, 2, 1, 0, -1}
+start = 3                       -- Start slicing index
+finish = 6                      -- End slicing index
+t3 = {}                         -- Creates a new table
+for key, val in ipairs(t) do    -- Iterates through t
+	if key >= start and         -- If they key is in slicing range...
 	key <= finish then
-		t3[#t3+1] = val			-- ... appends value to t3
+		t3[#t3+1] = val         -- ... appends value to t3
 	end
-end								-- Result: t3 == {6, 7, 3, 2}
+end                             -- Result: t3 == {6, 7, 3, 2}
 
 -- Prints the result:
 table.sort(t3)
-print(table.concat(t3, ', '))	-- Result: "2, 3, 6, 7"
+print(table.concat(t3, ', '))   -- Result: "2, 3, 6, 7"
 ```
 
 The `tables` library introduces T-tables, which aren't any different from regular tables, but allow direct indexing of table methods. This, along with the numerous helper functions, turns the above code into this:
 ```lua
-t = T{6, 2, 5}					-- Defines a T-table with three elements
-t:sort()						-- Sorts them in place: t == T{2, 5, 6}
-print(t:last())					-- Prints the last element: 6
-t:append(7)						-- Appends the element 7 to the end of the list: t == T{2, 5, 6, 7}
-t2 = T{3, 2, 1, 0, -1}			-- Creates a new T-table
-t:extend(t2)					-- Adds all elements of t2 to t: t == T{2, 5, 6, 7, 3, 2, 1, 0, -1}
-start = 3						-- Start slicing index
-finish = 6						-- End slicing index
-t3 = t:slice(start, finish)		-- Returns a table slice of t: t3 == T{6, 7, 3, 2}
+t = T{6, 2, 5}                  -- Defines a T-table with three elements
+t:sort()                        -- Sorts them in place: t == T{2, 5, 6}
+print(t:last())                 -- Prints the last element: 6
+t:append(7)                     -- Appends the element 7 to the end of the list: t == T{2, 5, 6, 7}
+t2 = T{3, 2, 1, 0, -1}          -- Creates a new T-table
+t:extend(t2)                    -- Adds all elements of t2 to t: t == T{2, 5, 6, 7, 3, 2, 1, 0, -1}
+start = 3                       -- Start slicing index
+finish = 6                      -- End slicing index
+t3 = t:slice(start, finish)     -- Returns a table slice of t: t3 == T{6, 7, 3, 2}
 
 -- Prints the result:
-print(t3:sort():concat(', '))	-- Result: "2, 3, 6, 7"
+print(t3:sort():concat(', '))   -- Result: "2, 3, 6, 7"
 ```
 
 The full set of T-table functions, along with their documentation, can be found [here](https://github.com/Windower/Lua/blob/live/addons/libs/tables.lua).
@@ -158,35 +158,35 @@ Same as tables, strings were amended significantly. To use this library, type `r
 
 ```lua
 str = '   This is a test string.'
-str = str:trim()					-- Removes leading and trailing whitespaces
-for c in str:it() do				-- Iterates over every character in the string
-	print(c)						-- Prints every character on a single line
+str = str:trim()                    -- Removes leading and trailing whitespaces
+for c in str:it() do                -- Iterates over every character in the string
+	print(c)                        -- Prints every character on a single line
 end
 
 if str:startswith('Bla') then
-									-- This will not be executed
+                                    -- This will not be executed
 elseif str:endswith('ng.') then
-	print(str:at(3))				-- Will print the third character in the string: 'i'
+	print(str:at(3))                -- Will print the third character in the string: 'i'
 end
 
-print(str:slice(2, 6))				-- Returns characters 2 through 6: 'his i'
-print(str:slice(10))				-- Returns every character starting from position 10: ' test string.'
-print(str:slice(1, -4))				-- Returns everything until the fourth from last: 'This is a test stri'
-print(str:slice(-10))				-- Returns everything from the tenth from last: 'st string.'
+print(str:slice(2, 6))              -- Returns characters 2 through 6: 'his i'
+print(str:slice(10))                -- Returns every character starting from position 10: ' test string.'
+print(str:slice(1, -4))             -- Returns everything until the fourth from last: 'This is a test stri'
+print(str:slice(-10))               -- Returns everything from the tenth from last: 'st string.'
 
-print(str:enclose('</', '>'))		-- Encloses the string in the provided strings
+print(str:enclose('</', '>'))       -- Encloses the string in the provided strings
 
 str = '/a/b/c/'
-print(str:split('/'):concat(', '))	-- Splits the tokens by '/', ignores empty strings.
-									-- Joins them again by ', ': 'a, b, c'
+print(str:split('/'):concat(', '))  -- Splits the tokens by '/', ignores empty strings.
+                                    -- Joins them again by ', ': 'a, b, c'
 
 str = '8'
-print(str:zfill(3))					-- Fills with leading zeroes, until a max length of 3: '008'
+print(str:zfill(3))                 -- Fills with leading zeroes, until a max length of 3: '008'
 names = {'this', 'that', 'what'}
 if str:isin(names) then
-									-- names does not contain str
+                                    -- names does not contain str
 elseif str:isin('2', '4', '8', '16')
-									-- str found in the provided list, will be executed
+                                    -- str found in the provided list, will be executed
 	print(('success!'):upper())
 end
 ```
@@ -222,15 +222,15 @@ The logging module, called `logger`, is one of the few libraries that can be mod
 
 It introduces the following functions into the global namespace:
 ```lua
-log(a, b, c, ...)		-- Prints all provided variables
-error(a, b, c, ...)		-- Like log, prefixed with 'Error: ' in the specified color
-warning(a, b, c, ...)	-- Like log, prefixed with 'Warning: ' in the specified color
-notice(a, b, c, ...)	-- Like log, prefixed with 'Notice: ' in the specified color
-flog(f, a, b, c, ...)	-- Like log, but always to file
-						-- Will print to the specified defaultfile if f is set to nil
+log(a, b, c, ...)       -- Prints all provided variables
+error(a, b, c, ...)     -- Like log, prefixed with 'Error: ' in the specified color
+warning(a, b, c, ...)   -- Like log, prefixed with 'Warning: ' in the specified color
+notice(a, b, c, ...)    -- Like log, prefixed with 'Notice: ' in the specified color
+flog(f, a, b, c, ...)   -- Like log, but always to file
+                        -- Will print to the specified defaultfile if f is set to nil
 
-table.print(t)			-- Prints a table into one line
-table.vprint(t)			-- Prints a table in a vertical format with proper indentation
+table.print(t)          -- Prints a table into one line
+table.vprint(t)         -- Prints a table in a vertical format with proper indentation
 ```
 
 If the global `_addon.name` variable is set, it will prefix all log messages with that value, so it's obvious which addon the print came from.
@@ -257,10 +257,10 @@ To save settings to file, there are two modes, a global and a per-character loca
 settings.mode = 'x'
 settings.color = 'blue'
 settings.size = 3.0
-settings:save('all')		-- Saves these settings for all characters
+settings:save('all')        -- Saves these settings for all characters
 
 settings.size = 2.5
-settings:save()				-- Saves settings for the current character only
+settings:save()             -- Saves settings for the current character only
 ```
 
 This would create the following XML (assuming character name Xcloudseferotx):
@@ -352,10 +352,10 @@ function table.extend(t1, t2)
 	-- Code to merge tables
 end
 
-mt = {__add = table.extend}			-- This is the definition of the metatable
+mt = {__add = table.extend}         -- This is the definition of the metatable
 t1 = setmetatable({1,2,3}, mt)
 t2 = setmetatable({4,5,6}, mt)
-t = t1 + t2							-- t now contains {1,2,3,4,5,6}
+t = t1 + t2                         -- t now contains {1,2,3,4,5,6}
 ```
 
 This can be used for a number of interesting hacks. For example, you can overload the `__index` operator, which tells the interpreter in which namespace to look when indexing the variable. This is used to emulate the string behavior for tables in the `tablesr` module, so table can be accessed like strings. Excerpt from the code:
@@ -375,7 +375,7 @@ end
 
 t = T{'a','b','c'}
 
-t:concat('/')				-- Results in "a/b/c"
+t:concat('/')       -- Results in "a/b/c"
 ```
 
 Due to its nature to modify behavior, this is what is needed to emulate object inheritance and is thus Lua's way to allow for an object-oriented paradigm.
@@ -418,12 +418,12 @@ log(t:map(ucfirst):sconcat())
 -- Outputs: 'Your Mog Locker Lease Is Valid Until 2014/4/6 8:18:08, Kupo.'
 
 t = T{1,2,3,4,5,6,7,8}
-even = t:filter(math.even)		-- Where math.even(x) == return x%2 == 0
-odd = t:filter(math.odd)		-- Where math.odd(x) == return x%2 == 1
+even = t:filter(math.even)          -- Where math.even(x) == return x%2 == 0
+odd = t:filter(math.odd)            -- Where math.odd(x) == return x%2 == 1
 -- Outputs: even == {2,4,6,8}; odd == {1,3,5,7}
 
-even_sum = even:reduce(math.sum)	-- Where math.sum(x,y) == x+y
-odd_mult = odd:reduce(math.mult)	-- Where math.mult(x,y) == x*y
+even_sum = even:reduce(math.sum)    -- Where math.sum(x,y) == x+y
+odd_mult = odd:reduce(math.mult)    -- Where math.mult(x,y) == x*y
 -- Outputs: even_sum == 20; odd_mult == 105
 ```
 
@@ -432,11 +432,11 @@ odd_mult = odd:reduce(math.mult)	-- Where math.mult(x,y) == x*y
 As with all languages that treat functions as first-class objects, it's possible to operate on functions themselves. This allows for some handy shortcuts. For example, we can partially apply a function to a number of arguments. For example, if we wanted to add 10 to every number in a table, and then append '!' to every word in a sentence, we could do this:
 ```lua
 t = {1,2,3,4,5}
-t:map(functions.apply(math.sum, 10))			-- Where math.sum adds two numbers
+t:map(functions.apply(math.sum, 10))                -- Where math.sum adds two numbers
 -- Outputs: {11, 12, 13, 14, 15}
 
 t = ('this is sparta'):split(' ')
-t:map(functions.endapply(concat, '!')):sconcat()	-- Where concat concatenates two strings
+t:map(functions.endapply(concat, '!')):sconcat()    -- Where concat concatenates two strings
 -- Outputs: "this! is! sparta!"
 ```
 
@@ -451,14 +451,14 @@ names:map(functions.pipe(string.ucfirst, string.lower))
 
 Unfortunately, using these methods can get ugly when combined:
 ```lua
-t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
+t = table.range(65, 65+26-1)        -- Numbers 65 through 90 (A-Z)
 functions.pipe(string.char, functions.pipe(table.unpack, functions.endapply(table.filter, math.even)))(t)
 -- Outputs: BDFHJLNPRTVXZ
 ```
 
 That's where the previously mentioned operator overloading comes in handy. Function piping uses the concatenation operator (`..`). Partial application uses a `+` and `-` for applying from the front and the end respectively. This reduces our previous code significantly, and even allows multiple chaining:
 ```lua
-t = table.range(65, 65+26-1)		-- Numbers 65 through 90 (A-Z)
+t = table.range(65, 65+26-1)        -- Numbers 65 through 90 (A-Z)
 (string.char..table.unpack..table.filter-{math.even})(t)
 -- Outputs: BDFHJLNPRTVXZ
 
