@@ -1,11 +1,13 @@
+A library that allows character-based addon configuration. It handles creation and maintenance of settings XML files for all user-related settings for an addon. It follows the standard Windower settings XML format as observed in plugins and most current addons.
+
+## Usage
 ```lua
 config = require('config')
 ```
 
-A library that allows character-based addon configuration. It handles creation and maintenance of settings XML files for all user-related settings for an addon. It follows the standard Windower settings XML format as observed in plugins and most current addons.
+## Functions
 
-### Functions
-
+### config.load(path, defaults)
 ```lua
 settings = config.load(path, defaults)
 ```
@@ -20,6 +22,7 @@ If a default settings table is provided, it will try to coerce values so their t
 
 Unless the values are entirely unpredictable, it is strongly recommended to always provide a table with default values so the types can be coerced correctly.
 
+### config.register(settings, fn, ...)
 ```lua
 handle = config.register(settings, fn, ...)
 ```
@@ -31,6 +34,7 @@ handle = config.register(settings, fn, ...)
 
 Registers a function to be executed every time the config library reloads settings (i.e. on load/logout/login). The function will get the `settings` table as first parameter, following by any other arguments provided to `config.register` and is guaranteed to be executed after the settings are fully reloaded for the new character.
 
+### config.reload(settings)
 ```lua
 config.reload(settings)
 ```
@@ -38,6 +42,7 @@ config.reload(settings)
 
 Reloads settings from the XML, applies any changes made to the file since the original load to the provided table. Parsing happens according to the same rules as with `config.load`.
 
+### config.save(settings, character)
 ```lua
 config.save(settings, character)
 ```
@@ -46,6 +51,7 @@ config.save(settings, character)
 
 Saves the previously parsed settings object to the file it was loaded from. Writes in a format that can later be loaded again by `config.load`. The current settings table will be applied to the `character` provided, defaulting to the current character. If 'all' is provided as `character`, it will overwrite the `<global>` settings and erase all character-specific settings, making the currently loaded settings applicable for every character.
 
+### config.unregister(settings, handle)
 ```lua
 config.unregister(settings, handle)
 ```
