@@ -1,5 +1,11 @@
 Writing your own Lua addon comes with a few pitfalls. While anyone is free to try it, if you really are not at all familiar with programming, you may wanna put in a suggestion for it to someone else. First of all, you can always find help with that particular topic on the Windower [Discord](https://discord.gg/v6pk6uy) or [FFXIAH forums](http://www.ffxiah.com/forum/group/11/windower).
 
+## Table of Contents
+* [Infrastructure](#infrastructure)
+* [Addon Setup](#addon-setup)
+* [Libraries](#libraries)
+* [Advanced Techniques](#advanced-techniques)
+
 ## Infrastructure
 
 ### GitHub
