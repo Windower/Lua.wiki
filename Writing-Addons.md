@@ -117,16 +117,16 @@ print(t[#t])                    -- Prints the last element: 6
 t[#t+1] = 7                     -- Appends the element 7 to the end of the list: t == {2, 5, 6, 7}
 t2 = {3, 2, 1, 0, -1}           -- Creates a new table
 for _, val in ipairs(t2) do     -- Iterates through the new table
-	t[#t+1] = val               -- Appends the next element to t
+    t[#t+1] = val               -- Appends the next element to t
 end                             -- Result: t == {2, 5, 6, 7, 3, 2, 1, 0, -1}
 start = 3                       -- Start slicing index
 finish = 6                      -- End slicing index
 t3 = {}                         -- Creates a new table
 for key, val in ipairs(t) do    -- Iterates through t
-	if key >= start and         -- If they key is in slicing range...
-	key <= finish then
-		t3[#t3+1] = val         -- ... appends value to t3
-	end
+    if key >= start and         -- If they key is in slicing range...
+    key <= finish then
+        t3[#t3+1] = val         -- ... appends value to t3
+    end
 end                             -- Result: t3 == {6, 7, 3, 2}
 
 -- Prints the result:
@@ -160,13 +160,13 @@ Same as tables, strings were amended significantly. To use this library, type `r
 str = '   This is a test string.'
 str = str:trim()                    -- Removes leading and trailing whitespaces
 for c in str:it() do                -- Iterates over every character in the string
-	print(c)                        -- Prints every character on a single line
+    print(c)                        -- Prints every character on a single line
 end
 
 if str:startswith('Bla') then
                                     -- This will not be executed
 elseif str:endswith('ng.') then
-	print(str:at(3))                -- Will print the third character in the string: 'i'
+    print(str:at(3))                -- Will print the third character in the string: 'i'
 end
 
 print(str:slice(2, 6))              -- Returns characters 2 through 6: 'his i'
@@ -187,7 +187,7 @@ if str:isin(names) then
                                     -- names does not contain str
 elseif str:isin('2', '4', '8', '16')
                                     -- str found in the provided list, will be executed
-	print(('success!'):upper())
+    print(('success!'):upper())
 end
 ```
 
@@ -211,8 +211,8 @@ lines2 = files.readlines('test.txt')
 require('tables')
 
 if lines:equals(lines2) then
-	lines2:append('last line')
-	f:writelines(lines2)
+    lines2:append('last line')
+    f:writelines(lines2)
 end
 ```
 
@@ -267,14 +267,14 @@ This would create the following XML (assuming character name Xcloudseferotx):
 ```xml
 <?xml version="1.1" ?>
 <settings>
-	<global>
-		<mode>x</mode>
-		<color>blue</color>
-		<size>3.0</size>
-	</global>
-	<Xcloudseferotx>
-		<size>2.5</size>
-	</Xcloudseferotx>
+    <global>
+        <mode>x</mode>
+        <color>blue</color>
+        <size>3.0</size>
+    </global>
+    <Xcloudseferotx>
+        <size>2.5</size>
+    </Xcloudseferotx>
 </settings>
 ```
 
@@ -306,7 +306,7 @@ While some of these problems cannot be fixed, others can. The solution for most 
 local foo = {}
 
 function foo.m()
-	-- Something
+    -- Something
 end
 
 return foo
@@ -349,7 +349,7 @@ As an example, in the `tables` module, the addition operator was overloaded to a
 ```lua
 
 function table.extend(t1, t2)
-	-- Code to merge tables
+    -- Code to merge tables
 end
 
 mt = {__add = table.extend}         -- This is the definition of the metatable
@@ -364,13 +364,13 @@ This can be used for a number of interesting hacks. For example, you can overloa
 -- t = T{...} for explicit declaration.
 -- t = T(regular_table) to cast to a T-table.
 function T(t)
-	if t == nil then
-		return
-	end
-	
-	-- Sets T's metatable's index to the table namespace, which will take effect for all T-tables.
-	-- This makes every function that tables have also available for T-tables.
-	return setmetatable(t, {__index = table, __add = table.extend})
+    if t == nil then
+        return
+    end
+    
+    -- Sets T's metatable's index to the table namespace, which will take effect for all T-tables.
+    -- This makes every function that tables have also available for T-tables.
+    return setmetatable(t, {__index = table, __add = table.extend})
 end
 
 t = T{'a','b','c'}
@@ -392,13 +392,13 @@ Three of the most well-known functional techniques to operate on lists or list-l
 ```lua
 -- Applies function fn to all elements of the table and returns the resulting table.
 function table.map(t, fn)
-	-- Code
+    -- Code
 end
 
 -- Returns a table with all elements from t that satisfy the condition fn, or don't
 -- satisfy condition fn, if reverse is set to true. Defaults to false.
 function table.filter(t, fn)
-	-- Code
+    -- Code
 end
 
 -- Returns the result of applying the function fn to the first two elements of t, then
@@ -406,7 +406,7 @@ end
 -- init is an optional initial value to be used. If provided, init and t[1] will be
 -- compared first, otherwise t[1] and t[2].
 function table.reduce(t, fn, init)
-	-- Code
+    -- Code
 end
 ```
 
