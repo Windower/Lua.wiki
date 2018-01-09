@@ -1,6 +1,6 @@
 Output Functions send commands out of LuaCore and back to Windower. Apart from the commands that can be seen below, there are these two clear subclasses of Output Functions:
-* [[Interface Functions : Images]]
-* [[Interface Functions : Text Boxes]]
+* [[Interface Functions - Images]]
+* [[Interface Functions - Text Boxes]]
 
 ### write(str)
 * str [string] - Message to write to the console.
