@@ -42,4 +42,4 @@ These interface functions allow for the display and manipulation of images.
 * visible[boolean] - Visibility
 
 
-[[Back to other output functions|Interface Functions : Output]]
+[[Back to other output functions|Interface Functions - Output]]
