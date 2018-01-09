@@ -1,6 +1,6 @@
 This page outlines the available functions that inject packets. They have been tested extensively, but there is never a guarantee that injecting packets is safe. Use at own risk.
 
-Also check out the [[:Lua:API:Libraries:Packets:|packets library]], which facilitates packet injection based on known packet data.
+Also check out the [[Packets Library]], which facilitates packet injection based on known packet data.
 
 ----
 

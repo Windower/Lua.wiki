@@ -45,13 +45,13 @@ The `act` parameter is a table containing the action information.  The structure
             * `2`: Critical Hit
           * `stagger` *int*<br>Animation the target does when being hit. It appears with categories 3 and 7 as well (physical and magic WS respectively).
           * `param` *int*<br>A specific parameter for this action. Typically the damage number or spell ID.
-          * `message` *int* _ A message to be displayed, given certain parameters. Refer to [[:lua:game_ids:messages|message IDs]] for a full reference.
+          * `message` *int* _ A message to be displayed, given certain parameters. Refer to [[Message IDs]] for a full reference.
           * `unknown` *int*<br>**Unknown**
           * `has_add_effect` *boolean*<br>`true` if there is an additional effect, `false` otherwise
-          * `add_effect_animation` *int*<br>ID of the animation. See [[:lua:game\_ids:additional_effects|here]] for a full reference.
+          * `add_effect_animation` *int*<br>ID of the animation. See [[Additional Effect IDs]] for a full reference.
           * `add_effect_effect` *int*<br>0 for attacks and abilities that do not have an additional status effect.
           * `add_effect_param` *int*<br>Usually the damage dealt by the additional effect, including Skillchain damage for weapon skills.
-          * `add_effect_message` *int*<br>Message for the additional effect. See the [[:lua:game_ids:messages|message ID]] reference.
+          * `add_effect_message` *int*<br>Message for the additional effect. See the [[Message IDs]] reference.
           * `has_spike_effect` *boolean*<br>`true` if there is a spike effect, `false` otherwise.
           * `spike_effect_animation` *int*
             * `1`: Blaze Spikes
@@ -67,4 +67,4 @@ The `act` parameter is a table containing the action information.  The structure
             * `2`: Critical hit
           * `spike_effect_param` *int*<br>**Unknown**
           * `spike_effect_message` *int*<br>
-            * Message for the spike effect. See the [[:lua:game_ids:messages|message ID]] reference.
+            * Message for the spike effect. See the [[Message IDs]] reference.

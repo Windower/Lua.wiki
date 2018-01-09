@@ -1,6 +1,6 @@
 This page contains information on all functions provided within the `windower.text` table.
 
-Note that these functions are very rudimentary and involve a lot of work to get simple things done. The text objects created will not update, save their properties, or be draggable. To get any of that functionality, use the [[:Lua:API:Libraries:Texts:|texts library]].
+Note that these functions are very rudimentary and involve a lot of work to get simple things done. The text objects created will not update, save their properties, or be draggable. To get any of that functionality, use the [[Texts Library]].
 
 ----
 
@@ -18,7 +18,7 @@ Returns two values, the `x` and `y` of its size.
 ### windower.text.get_location(name)
 Returns two values, the `x` and `y` of its top-left position.
 
-### windower.text.set\_bg_border_size(name, px)
+### windower.text.set\_bg\_border_size(name, px)
   * `px` *integer* - Pixels
 Sets the border size.
 
