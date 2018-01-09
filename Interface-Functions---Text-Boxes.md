@@ -55,4 +55,4 @@ These output interface functions allow the creation and manipulation of text box
 * visible[boolean] - Visibility
 
 
-[[Back to other output functions|Interface Functions : Output]]
+[[Back to other output functions|Interface Functions - Output]]
