@@ -37,7 +37,8 @@ The following is a list of all available events, as well as the arguments they p
 
 |  Name  |  Arguments  |  Return  |  Description  |
 | --- | --- | --- | --- |
-| `action` | *table* `action` | *None* | General [[Action Event]] |
+| `action` | - | *None* | General [[Action Event]] |
+| `action message` | - | *None* | General [[Action Message Event]] |
 | `load` |  *None*  |  *None*  | Triggers on addon load. |
 | `unload` |  *None*  |  *None*  | Triggers on addon unload. |
 | `login` |  *string* `name`  |  *None*  | Triggers on login. |
