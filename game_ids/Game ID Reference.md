@@ -1,6 +1,16 @@
 FFXI uses IDs to identify most of its ingame data. Here are some used in the events used by LuaCore.
 
-## Chat mode IDs
+### Sections
+* [Chat Mode IDs](#chat-mode-ids)
+* [Emote IDs](#emote-ids)
+* [Job IDs](#job-ids)
+* [Weather IDs](#weather-ids)
+* [Skill IDs](#skill-ids)
+* [Bag IDs](#bag-ids)
+* [Buff IDs](#buff-ids)
+* [Zone IDs](#zone-ids)
+
+## Chat Mode IDs
 | ID | Description |
 |:---|:---|
 | `0` | /say |
@@ -180,7 +190,7 @@ FFXI uses IDs to identify most of its ingame data. Here are some used in the eve
 | `56` | Cooking |
 | `57` | Synergy |
 
-## Bag ID
+## Bag IDs
 | Value | Location |
 |:---|:---|
 | `0` | Inventory |
