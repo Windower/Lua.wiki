@@ -67,6 +67,7 @@ Unpacks the provided binary string `str` according to `format` and returns all t
 Packet data is passed to addons as a binary string containing certain data. To read it, we have to extract certain pieces of it and convert it to a correct type. `string.unpack` can be used just for that.
 
 The incoming `0x017` packet has incoming chat information. The following lists its bytes and what they mean:
+
 | Bytes | Type | Description |
 |:---|:---|:---|
 | ` 1- 4` | `int` | Header |
