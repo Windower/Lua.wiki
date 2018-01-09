@@ -3,7 +3,8 @@ windower.register_event('action message',function (actor_id, target_id, actor_in
 end)
 ```
 
-  * `actor_id` *int* - The ID belonging to the person performing the action.
+  * `actor_id` *int*
+  The ID belonging to the person performing the action.
   * `target_id` *int* - The ID belonging to the target of the action.
   * `actor_index` *int* - The actor's index in the mob array
   * `target_index` *int* - The target's index in the mob array
