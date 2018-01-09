@@ -1,6 +1,6 @@
 This page lists Windower-specific functions available through Lua. All of them are restricted to the `windower` table and will be accessed through it. The following is a listing for all available functions *directly* inside the `windower` table. For further nested packets, see one of these pages:
 
-  * [[FFXI]] - FFXI-related functions
+  * [[FFXI|FFXI Functions]] - FFXI-related functions
   * [[.:Text:]] - Functions that create and modify text objects
   * [[.:Prim:]] - Functions that create and modify primitives
   * [[.:Packets:]] - Functions that inject packets

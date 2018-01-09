@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Writing Addons]]
 * [[Windower Lua API]]
   * [[Events]]
   * [[Functions]]
