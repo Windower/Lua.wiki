@@ -8,30 +8,30 @@ There are two types of libraries. The first type only needs to be loaded and wri
 
 ## Windower-exclusive Lua libraries
 
-  * [[.:Actions:]] - Wrapper for the FFXI action packet
-  * [[.:Chat:]] - Collections of chat-related functions and a table containing chat-specific variables
+  * [[Actions|Actions Library]] - Wrapper for the FFXI action packet
+  * [[Chat|Chat Library]] - Collections of chat-related functions and a table containing chat-specific variables
   * [[Config|Config Library]] - Handles loading/saving of settings XML files in the standard Windower format
-  * [[.:Files:]] - Wrapper for file input/output
-  * [[.:Functions:]] - Adds several functions that facilitate functional programming patterns
-  * [[.:JSON:]] - JSON reader/writer
-  * [[.:Lists:]] - Adds lists as a data structure
-  * [[.:Logger:]] - Adds functions to output to the chat log
-  * [[.:LuaU:]] - A collection of commonly used core libraries
-  * [[.:Maths:]] - Facilitates working with numbers
-  * [[.:Matrices:]] - Adds matrix objects and functions to work on them
+  * [[Files|Files Library]] - Wrapper for file input/output
+  * [[Functions|Functions Library]] - Adds several functions that facilitate functional programming patterns
+  * [[JSON|JSON Library]] - JSON reader/writer
+  * [[Lists|Lists Library]] - Adds lists as a data structure
+  * [[Logger|Logger Library]] - Adds functions to output to the chat log
+  * [[LuaU|LuaU Library]] - A collection of commonly used core libraries
+  * [[Maths|Maths Library]] - Facilitates working with numbers
+  * [[Matrices|Matrices Library]] - Adds matrix objects and functions to work on them
   * [[Packets|Packets Library]] - Provides an interface for working with packets
-  * [[.:Queues:]] - Adds queues as a data structure
+  * [[Queues|Queues Library]] - Adds queues as a data structure
   * [[Resources|Resources Library]] - Adds a table containing FFXI-related resources and some functions on them
-  * [[.:Sets:]] - Adds sets as a data structure
-  * [[.:Slips:]] - Facilitates working with item-slips
-  * [[.:Strings:]] - Adds string-related functions
-  * [[.:Tables:]] - Adds a table object and several related functions
-  * [[.:Texts:]] - Provides an interface for working with text objects
-  * [[.:TimeIt:]] - Provides timing facilities including a function benchmark
+  * [[Sets|Sets Library]] - Adds sets as a data structure
+  * [[Slips|Slips Library]] - Facilitates working with item-slips
+  * [[Strings|Strings Library]] - Adds string-related functions
+  * [[Tables|Tables Library]] - Adds a table object and several related functions
+  * [[Texts|Texts Library]] - Provides an interface for working with text objects
+  * [[TimeIt|TimeIt Library]] - Provides timing facilities including a function benchmark
   * [[Vectors|Vectors Library]] - Adds vector objects and functions to work on them
-  * [[.:XML:]] - XML reader/writer
+  * [[XML|XML Library]] - XML reader/writer
 
 ## Third party libraries
 
-  * [[.:LuaSocket:]] - Provides an interface for network programming ([[https://github.com/diegonehab/luasocket/|source]])
+  * [[LuaSocket|LuaSocket Library]] - Provides an interface for network programming ([[https://github.com/diegonehab/luasocket/|source]])
   * [[LPack|LPack Library]] - Provides binary string packing/unpacking functions ([[https://github.com/LuaDist/lpack/|source]])
