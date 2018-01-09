@@ -33,5 +33,5 @@ There are two types of libraries. The first type only needs to be loaded and wri
 
 ## Third party libraries
 
-  * [[LuaSocket|LuaSocket Library]] - Provides an interface for network programming ([[https://github.com/diegonehab/luasocket/|source]])
-  * [[LPack|LPack Library]] - Provides binary string packing/unpacking functions ([[https://github.com/LuaDist/lpack/|source]])
+  * [[LuaSocket|LuaSocket Library]] - Provides an interface for network programming ([source](https://github.com/diegonehab/luasocket/))
+  * [[LPack|LPack Library]] - Provides binary string packing/unpacking functions ([source](https://github.com/LuaDist/lpack/))

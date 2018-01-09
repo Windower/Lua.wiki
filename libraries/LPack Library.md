@@ -1,4 +1,4 @@
-https://github.com/LuaDist/lpack/
+Source: https://github.com/LuaDist/lpack/
 
 Adds functions to pack and unpack binary strings based on a provided format string. Note that this has been adjusted from the original source for this module. See [Formatting](#formatting) for changes.
 
