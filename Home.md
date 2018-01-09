@@ -45,9 +45,9 @@ These files live within the `Windower4/addons` directory. Each addon needs a dir
 ### LuaCore API Documentation
 [[Events]] are functions declared in an addon that are automatically called by Windower in response to changing game conditions.  To use them, simply add the appropriate event to your addon Lua file.
 
-[[Interface Functions]] are functions that lua scripts and addons can call to interact with Windower.  No special action is required to use these functions, they are callable from any script or addon at all times.
+[[Interface Functions|Functions]] are functions that lua scripts and addons can call to interact with Windower.  No special action is required to use these functions, they are callable from any script or addon at all times.
 
-[[Game IDs]] are integer ID codes used by the game internally. Many events use these to transmit data, and this page provides a reference.
+[[Game IDs|Game ID Reference]] are integer ID codes used by the game internally. Many events use these to transmit data, and this page provides a reference.
 
 ### Lua Programming Guides
 [Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers)
