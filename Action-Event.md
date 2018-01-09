@@ -18,7 +18,7 @@ The `act` parameter is a table containing the action information.  The structure
     * `07`: [[Begin weapon skill or TP move|Category 07]]
     * `08`: [[Begin spell casting or interrupt casting|Category 08]]
     * `09`: [[Begin item use or interrupt usage|Category 09]]
-    * `10`: **Unknown** -- Probably was intended to be the "readies" messages for JAs, which was unnecessary because they are instant.
+    * `10`: **Unknown**<br>Likely intended to be the "readies" messages for JAs, which are unnecessary because they are instant.
     * `11`: [[Finish TP move|Category 11]]
     * `12`: [[Begin ranged attack|Category 12]]
     * `13`: [[Pet completes ability/WS|Category 13]]
