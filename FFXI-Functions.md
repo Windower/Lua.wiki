@@ -140,14 +140,14 @@ Returns a table containing all items in the player's possession, including the c
         ammo: int
         back: int
         ...etc.
-        ammo_bag: int (0 or 8)
+        ammo_bag: int (0 or 8 or 10 - 12)
         back_bag: int (...)
         ...etc.
     }
 }
 ```
 
-If a bag ID is specified (`0` through `8`), retrieves only that bag in the following format:
+If a bag ID is specified (`0` through `12`), retrieves only that bag in the following format:
 ```
     1: {
         count: int,
@@ -434,6 +434,9 @@ Valid slots:
 Valid bags:
   * `0`: Inventory
   * `8`: Wardrobe
+  * `10`: Wardrobe2
+  * `11`: Wardrobe3
+  * `12`: Wardrobe4
 ### windower.ffxi.toggle_walk(walk)
   * `walk`: *bool* - `true` to turn walk mode on, `false` to turn it off
 
