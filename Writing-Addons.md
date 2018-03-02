@@ -44,7 +44,7 @@ If you are unsure about licensing issues with external libraries, you might wann
 
 At the beginning of every source file (every file containing Lua code, not XML, JSON or any other data files), you need to include the following disclaimer in a comment at the top:
 ```text
-Copyright (c) <year>, <your name>
+Copyright © <year>, <your name>
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -89,7 +89,6 @@ _addon.author = 'YourName'
 _addon.version = '3.1.4.1592'
 _addon.command = 'sn'
 _addon.commands = {'some', 'extra', 'commands',}
-_addon.language = 'english'
 ```
 
 ### Commands
