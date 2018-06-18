@@ -68,8 +68,16 @@ Returns FFXI related info, such as day/weather and if the player is logged in.  
     zone: int
     mog_house: bool
     logged_in: bool
+    menu_open: bool
+    chat_open: bool
     weather: int
     language: string
+    server: int
+    target_arrow: {
+        x: number
+        y: number
+        z: number
+    }
 }
 ```
 
