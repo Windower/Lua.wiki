@@ -285,11 +285,15 @@ Returns a table containing data on the party.  The structure of this table is:
     }
     p1: {...}  
     etc.
-    
+
     party1_leader: int or nil (if not in a party)
     party2_leader: int or nil (if no second party)
     party3_leader: int or nil (if no third party)
+    party1_count: int
+    party2_count: int
+    party3_count: int
     alliance_leader: int or nil (if not in an alliance)
+    alliance_count: int
 }
 ```
 Table keys go from p0-p5, a10-a15, a20-a25
@@ -318,6 +322,21 @@ Returns a table containing player info.  The structure is as follows:
         MNK: int,
         ...
     }
+    merits: {
+        str: int,
+        dex: int,
+        ...
+    }
+    job_points: {
+        war: {
+            jp: int,
+            cp: int,
+            aggressor_effect: int,
+            ...
+        },
+        mnk: {
+        ...
+    }
     name: string
     linkshell: string
     linkshell_rank: int
@@ -326,6 +345,8 @@ Returns a table containing player info.  The structure is as follows:
     main_job_level: int
     main_job_full: string
     main_job_id: int
+    superior_level: int
+    item_level: int
     nation: int
     id: int
     status: string
