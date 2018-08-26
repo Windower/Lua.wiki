@@ -385,7 +385,7 @@ t:concat('/')       -- Results in "a/b/c"
 
 Due to its nature to modify behavior, this is what is needed to emulate object inheritance and is thus Lua's way to allow for an object-oriented paradigm.
 
-### Funcional programming toolset
+### Functional programming toolset
 
 People familiar with functional programming know how powerful it can be when used correctly. This section will not discuss (or even advocate) functional programming in itself, but some techniques that resulted from it and are commonly used in functional programming languages, and increasingly outside of such.
 
