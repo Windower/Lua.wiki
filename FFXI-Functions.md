@@ -349,8 +349,7 @@ Returns a table containing player info.  The structure is as follows:
     item_level: int
     nation: int
     id: int
-    status: string
-    status_id: int
+    status: int
     index: int
     sub_job: string
     sub_job_level: int
