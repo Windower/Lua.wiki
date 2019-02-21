@@ -331,6 +331,7 @@ Returns a table containing player info.  The structure is as follows:
         war: {
             jp: int,
             cp: int,
+            jp_spent: int,
             aggressor_effect: int,
             ...
         },
