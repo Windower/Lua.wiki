@@ -48,7 +48,7 @@ The following is a list of all available events, as well as the arguments they p
 | `gain experience` |  *number* `amount` <br> *number* `chain_number` <br> *bool* `limit`  |  *None*  | Triggers on gaining any experience. `limit` is true, if the EXP gained were limit points. |
 | `lose experience` |  *number* `amount`  |  *None*  | Triggers on losing any experience. |
 | `level up` |  *number* `level`  |  *None*  | Triggers on gaining a level. |
-| `level down` |  *number* `level`  |  *None*  | Triggers on losnig a level. |
+| `level down` |  *number* `level`  |  *None*  | Triggers on losing a level. |
 | `job change` |  *number* `main_job_id` <br> *number* `main_job_level` <br> *number* `sub_job_id` <br> *number* `sub_job_level`  |  *None*  | Triggers on job change. This will trigger on both main and sub job change. |
 | `target change` |  *number* `index`  |  *None*  | Triggers on target change. |
 | `weather change` |  *number* `weather_id`  |  *None*  | Triggers on weather change. |
