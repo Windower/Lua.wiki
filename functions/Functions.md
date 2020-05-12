@@ -159,3 +159,6 @@ This table also contains the following variables:
 
 `addon_path` *string*
   * Path to the currently loaded addon directory (includes final slash)
+
+`pol_path` *string*
+  * Path to playonline and ffxi install directory (includes final slash)
