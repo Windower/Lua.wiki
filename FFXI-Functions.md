@@ -214,6 +214,7 @@ Returns a table containing mob information.  Mob information is structured as fo
     id: int
     is_npc: boolean
     entity_type: int
+    spawn_type: int
     model_size: number
     speed: number
     speed_base: number
