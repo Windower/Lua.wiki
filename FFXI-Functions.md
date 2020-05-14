@@ -213,7 +213,7 @@ Returns a table containing mob information.  Mob information is structured as fo
     hpp: int
     id: int
     is_npc: boolean
-    mob_type: int
+    entity_type: int
     model_size: number
     speed: number
     speed_base: number
