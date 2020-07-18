@@ -264,7 +264,7 @@ Returns a table containing mob information. The format is the same as `get_mob_b
   * `ht` - Help target, call for help mob, *not* guaranteed to be the same as `<ht>`
 
 ### windower.ffxi.get\_mob_array()
-Returns a table containing all mob tables currently in memory, keyed to a string representation of their IDs.
+Returns a table containing all mob tables currently in memory, keyed to a string representation of their indices.
 
 ### windower.ffxi.get\_mob_name(id)
   * `id` *integer* - ID of the mob to look up
