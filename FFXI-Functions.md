@@ -210,14 +210,28 @@ Returns a table containing mob information.  Mob information is structured as fo
     claim_id: int
     distance: number
     facing: number
+    heading: number
     hpp: int
     id: int
     is_npc: boolean
     entity_type: int
     spawn_type: int
     model_size: number
+    model_scale: number
+    models: {
+        1: int (base model)
+        2: int (head equipment)
+        3: int (body equipment)
+        4: int (hands equipment)
+        5: int (legs equipment)
+        6: int (feet equipment)
+        7: int (main equipment)
+        8: int (sub equipment)
+        9: int (ranged equipment)
+    }
     speed: number
     speed_base: number
+    animation_speed: number
     race: number  
     status: int
     index: int
