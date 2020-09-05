@@ -373,6 +373,7 @@ Returns a table containing player info.  The structure is as follows:
     sub_job_id: int
     target_index: int
     in_combat: bool
+    target_locked: bool
     autorun: {
         x: float,
         y: float,
