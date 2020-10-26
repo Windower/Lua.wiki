@@ -256,7 +256,11 @@ defaults.size = 2.25
 settings = config.load(defaults)
 ```
 
-To save settings to file, there are two modes, a global and a per-character local mode. To save settings for one character only, call `settings:save()`, where `settings` contains the current settings structure. To save it globally for all characters, use `settings:save('all')`. Continuing from the above example:
+To save settings to file, there are two modes, a global and a per-character local mode. To save settings for one character only, call `settings:save()`, where `settings` contains the current settings structure. To save it globally for all characters, use `settings:save('all')`.
+
+**Note**: a setting must be saved globally at least once before it can be saved for individual characters.
+
+Continuing from the above example:
 
 ```lua
 settings.mode = 'x'
@@ -265,7 +269,8 @@ settings.size = 3.0
 settings:save('all')        -- Saves these settings for all characters
 
 settings.size = 2.5
-settings:save()             -- Saves settings for the current character only
+settings.font = 'arial'
+settings:save()             -- Saves existing global settings for the current character only
 ```
 
 This would create the following XML (assuming character name Xcloudseferotx):
@@ -276,6 +281,7 @@ This would create the following XML (assuming character name Xcloudseferotx):
         <mode>x</mode>
         <color>blue</color>
         <size>3.0</size>
+        <font>arial</font> <!-- setting saved globally in first instance -->
     </global>
     <Xcloudseferotx>
         <size>2.5</size>
