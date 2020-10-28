@@ -1,9 +1,7 @@
 A library that adds some tools for functional programming. Amends various other namespaces by functions used in a functional context, when they don't make sense on their own.
 
 ## Usage
-```lua
-config = require('config')
-```
+None
 
 ## Functions
 
