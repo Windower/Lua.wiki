@@ -24,6 +24,6 @@ main_function:loop(1,breakloop)
 loopstatus = false -- this will make the loop quit at the next iteration
 ```
   * `interval` *number* - the interval at which to call the function
-  * `condition` *function* OR *number* -  some condition on which to halt the loop. This could be a function that returns a *boolean* (breakloop() in the example above) OR a *number* of loops.
+  * `condition` *function* OR *number* -  some condition on which to halt the loop. This could be a function that returns a *boolean* (`breakloop()` in the example above) OR a *number* of loops.
 
 A wrapper for Lua coroutines.
