@@ -50,7 +50,7 @@ These files live within the `Windower4/addons` directory. Each addon needs a dir
 [[Game IDs|Game ID Reference]] are integer ID codes used by the game internally. Many events use these to transmit data, and this page provides a reference.
 
 ### Lua Programming Guides
-[Lua Guide for Programmers](http://forums.windower.net/topic/21924-lua-guide-for-programmers)
+[Lua Guide for Programmers](http://forums.windower.net/index.php@sharelink=download%3BaHR0cDovL2ZvcnVtcy53aW5kb3dlci5uZXQvaW5kZXgucGhwPy90b3BpYy82OTctbHVhLWd1aWRlLWZvci1wcm9ncmFtbWVycy8,%3BTHVhIEd1aWRlIGZvciBwcm9ncmFtbWVycw,,.html)
 
 [[Writing Addons]]
 
