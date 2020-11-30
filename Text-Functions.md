@@ -1,6 +1,6 @@
 This page contains information on all functions provided within the `windower.text` table.
 
-Note that these functions are very rudimentary and involve a lot of work to get simple things done. The text objects created will not update, save their properties, or be draggable. To get any of that functionality, use the [[Texts Library]].
+Note that these functions are very rudimentary and involve a lot of work to get simple things done. The text objects created will not update, save their properties, or be draggable. To get any of that functionality, use the [Texts Library](https://github.com/Windower/Lua/blob/dev/addons/libs/texts.lua).
 
 ----
 
