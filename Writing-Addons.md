@@ -75,7 +75,7 @@ Replace `<year>`, `<your name>`; and `<addon name>` with the respective values. 
 
 ## Addon setup
 
-This guide will not go into depth about how to actually write an addon. For that, there's [this guide](http://forums.windower.net/topic/21924-lua-guide-for-programmers). This section will merely detail how addons should be set up, to use some of the common features users expect from addons, and that should produce clean code that others can look at and maintain.
+This guide will not go into depth about how to actually write an addon. For that, there's [this guide](http://forums.windower.net/index.php@sharelink=download%3BaHR0cDovL2ZvcnVtcy53aW5kb3dlci5uZXQvaW5kZXgucGhwPy90b3BpYy82OTctbHVhLWd1aWRlLWZvci1wcm9ncmFtbWVycy8,%3BTHVhIEd1aWRlIGZvciBwcm9ncmFtbWVycw,,.html). This section will merely detail how addons should be set up, to use some of the common features users expect from addons, and that should produce clean code that others can look at and maintain.
 
 Note that for this guide, we will use a sample plugin with the name **SomeName**.
 
