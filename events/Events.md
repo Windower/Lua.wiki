@@ -65,7 +65,7 @@ The following is a list of all available events, as well as the arguments they p
 | `party invite` |  *string* `sender` <br> *number* `sender_id`  |  *None*  | Triggers on receiving a party or alliance invite. |
 | `examined` |  *string* `name` <br> *number* `sender_index`  |  *None*  | Triggers on being examined. `name` is the name of the person to examine you. |
 | `time change` |  *number* `new` <br> *number* `old`  |  *None*  | Triggers on time change. This only triggers when the displayed in-game time actually changes. Both arguments are the number of minutes since the beginning of the in-game day. |
-| `day change` |  *string* `new_day` <br> *string* `old_day`  |  *None*  | Triggers on day change. |
+| `day change` |  *number* `new_day` <br> *number* `old_day`  |  *None*  | Triggers on day change. |
 | `moon change` |  *string* `new_moon` <br> *string* `old_moon`  |  *None*  | Triggers on moon type change. This means *Full Moon*, *Waning Gibbous*, etc. |
 | `linkshell change` |  *string* `new_ls` <br> *string* `old_ls`  |  *None*  | Triggers on changing linkshells. |
 | `zone change` |  *number* `new_id` <br> *number* `old_id`  |  *None*  | Fires whenever the player is zoning. This includes logging in and logging out. |
