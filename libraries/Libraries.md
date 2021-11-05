@@ -35,3 +35,5 @@ There are two types of libraries. The first type only needs to be loaded and wri
 
   * [[LuaSocket|LuaSocket Library]] - Provides an interface for network programming ([source](https://github.com/diegonehab/luasocket/))
   * [[LPack|LPack Library]] - Provides binary string packing/unpacking functions ([source](https://github.com/LuaDist/lpack/))
+  * [[BitOp|BitOp Library]] - Provides bit manipulation functions ([source](http://bitop.luajit.org/))
+  * [[LuaSQLite3|LuaSQLite3 Library]] - Provides an SQLite interface ([source](http://lua.sqlite.org/index.cgi/doc/tip/doc/lsqlite3.wiki))
