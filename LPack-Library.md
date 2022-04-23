@@ -1,6 +1,6 @@
 Source: https://github.com/LuaDist/lpack/
 
-Adds functions to pack and unpack binary strings based on a provided format string. Note that this has been adjusted from the original source for this module. See [Formatting](#formatting) for changes.
+Adds functions to pack and unpack binary strings based on a provided format string. Note that this has been adjusted from the original source for this module in a some ways to make it more appropriate for our use case. This will be mentioned where applicable.
 
 ## Usage
 ```lua
@@ -9,7 +9,7 @@ require('pack')
 
 ## Formatting
 
-The format string uses one character to represent one type, optionally followed by a number to denote the amount. The following table lists all recognized characters.
+The format string uses one character to represent one type, optionally followed by a number to denote the amount. The following table lists all recognized characters. Note that `b` was changed to `C` from the original source. Furthermore, `b`, `q`, `B` and `S` were newly added.
 
 | Char | Description |
 |:---|:---|
@@ -60,7 +60,7 @@ Packs the provided arguments `...` into a binary string according to `format` an
   * `format` *string*
   * `position` *integer* [optional]
 
-Unpacks the provided binary string `str` according to `format` and returns all the unpacked results `...`.
+Unpacks the provided binary string `str` according to `format` and returns all the unpacked results `...`. Note that this does not return the next unread position in the string as the first value, unlike the original source.
 
 ## Examples
 
