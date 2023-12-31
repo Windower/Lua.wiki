@@ -394,7 +394,7 @@ Returns a table containing sub job info. May be empty if no job data is provided
   * BLU (which spells are set)
   * MON (species and instincts)
 ### windower.ffxi.get\_spell_recasts()
-Returns a table containing the current spell recast times. See above for ability recast times.
+Returns a table containing the current spell recast times in `tick`s (60ths of a second -- divide the value by 60 to convert to `second`s). See above for ability recast times.
 
 ### windower.ffxi.get_spells()
 
