@@ -192,6 +192,7 @@ Item statuses:
 
 Returns a list of IDs of all available key_items.
 ### windower.ffxi.get\_map_data(index | x, y, z)
+  * `nil` - Uses data from for the player
   * `index` *number* - Index of the mob to get the data for
   * `x`, `y`, `z` *number* - Coordinates to get the data for
 
