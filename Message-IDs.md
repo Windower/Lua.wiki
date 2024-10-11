@@ -87,7 +87,7 @@ Message IDs and their respective messages, as they appear in various packets.
 | `82` |`<actor>` casts `<spell>`. `<target>` is `<status>`!|
 | `83` |`<actor>` casts `<spell>`. `<actor>` successfully removes `<target>`'s `<status>`.|
 | `84` |`<actor>` is paralyzed.|
-| `85` |`<actor>` casts `<spell>`. target> resists the spell.|
+| `85` |`<actor>` casts `<spell>`. `<target>` resists the spell.|
 | `86` |`<actor>` casts `<spell>`, but `<target>` is outside the area of effect.|
 | `87` |Unable to use job ability.|
 | `88` |Unable to use job ability.|
