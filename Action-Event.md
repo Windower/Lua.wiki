@@ -41,6 +41,7 @@ The `act` parameter is a table containing the action information.  The structure
             * `1`: Off hand
             * `2`: Left kick
             * `3`: Right kick
+            * `4`: Daken
           * `effect` *int*
             * `2`: Critical Hit
           * `stagger` *int*<br>Animation the target does when being hit. It appears with categories 3 and 7 as well (physical and magic WS respectively).
