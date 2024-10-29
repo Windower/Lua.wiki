@@ -43,6 +43,8 @@ The following is a list of all available events, as well as the arguments they p
 | `unload` |  *None*  |  *None*  | Triggers on addon unload. |
 | `login` |  *string* `name`  |  *None*  | Triggers on login. |
 | `logout` |  *string* `name`  |  *None*  | Triggers on logout. |
+| `gain focus` |  *None*  |  *None*  | Triggers on receiving focus. |
+| `lose focus` |  *None*  |  *None*  | Triggers on losing focus. |
 | `gain buff` |  *number* `buff_id`  |  *None*  | Triggers on receiving a buff or debuff. |
 | `lose buff` |  *number* `buff_id`  |  *None*  | Triggers on losing a buff or debuff. |
 | `gain experience` |  *number* `amount` <br> *number* `chain_number` <br> *bool* `limit`  |  *None*  | Triggers on gaining any experience. `limit` is true, if the EXP gained were limit points. |
