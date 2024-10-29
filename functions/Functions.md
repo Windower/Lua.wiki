@@ -146,10 +146,17 @@ Stops a function from being executed by an event. The ID of the function is retu
 ### windower.wc_match(str, pattern)
   * `str` *string* - Input string to match
   * `pattern` *string* - Pattern to match against
+
 Returns true if `str` matches `pattern`. Allowed tokens:
   * `?` matches any one character
   * `*` matches arbitrary many characters
   * `|` alternation, matches either the left of it or the right of it
+
+### windower.has_focus()
+Returns true if instance has focus, false if it does not.
+
+### windower.take_focus()
+Takes the focus from any application, if instance already has focus does nothing.
 
 ### Variables
 This table also contains the following variables:
