@@ -37,8 +37,8 @@ The following is a list of all available events, as well as the arguments they p
 
 |  Name  |  Arguments  |  Return  |  Description  |
 |:--- |:--- |:--- |:--- |
-| `action` | *See details* | *None* | General [[Action Event]] |
-| `action message` | *See details* | *None* | General [[Action Message Event]] |
+| `action` | *See details* | *None* | ⚠️ Deprecated! Use the `incoming chunk` event and check for ID `0x028`.<br>General [[Action Event]] |
+| `action message` | *See details* | *None* | ⚠️ Deprecated! Use the `incoming chunk` event and check for ID `0x029`.<br>General [[Action Message Event]] |
 | `load` |  *None*  |  *None*  | Triggers on addon load. |
 | `unload` |  *None*  |  *None*  | Triggers on addon unload. |
 | `login` |  *string* `name`  |  *None*  | Triggers on login. |
