@@ -1,3 +1,5 @@
+ ⚠️ This event is deprecated! Use the `incoming chunk` event and check for ID `0x029`.
+
 ```lua
 windower.register_event('action message',function (actor_id, target_id, actor_index, target_index, message_id, param_1, param_2, param_3)
 end)
