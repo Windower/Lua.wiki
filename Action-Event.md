@@ -1,3 +1,5 @@
+ ⚠️ This event is deprecated! Use the `incoming chunk` event and check for ID `0x028`.
+
 ```lua
 windower.register_event('action', function(act)
     --[[ Code to execute ]]
