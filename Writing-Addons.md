@@ -30,7 +30,7 @@ Windower/addons/somename/somename.lua
 Windower/addons/somename/readme.md
 ```
 
-In this case, `Windower/addons/somename/` is the root directory of the addon. The data directory is optional. Everything in the data directory will be downloaded once, but not overwritten by future updates. As such, it's ideal for any kind of user data, such as settings, although a settings file is not required either. More on settings and how to use them later.
+In this case, `Windower/addons/somename/` is the root directory of the addon. The data directory is optional and should not be directly committed. It should only be created and populated by the addon at runtime, or by the user directly. Everything in the data directory will be downloaded once, but not overwritten by future updates. As such, it's ideal for any kind of user data, such as settings, although a default settings file should not be committed either. Instead, the `config` library's default mechanism should be used. More on settings and how to use them later.
 
 Any scripts or static data files for your addon that may require updates over time should go in the addon's root directory.
 
@@ -244,7 +244,7 @@ If the global `_addon.name` variable is set, it will prefix all log messages wit
 
 The module to handle settings management is called `config`. Like the file helper, it has to be loaded into a variable to be accessed. `config` can be called with a file name, but if omitted it will search for `settings.xml` in the `data/` directory. This file will be loaded permanently (unless overwritten) during the addon's runtime and settings can be saved to file again with it.
 
-Using a settings file should *not* be a replacement for default settings. These should always be hardcoded into the addon. Below is a complete example that assumes a `settings.xml` (with settings for variables `mode`, `color` and `size`) in the `data/` directory:
+Since the `settings` file should not be committed, using a settings file should *not* be a replacement for default settings. These should always be hardcoded into the addon. Below is a complete example that will either load an existing `settings.xml` (with settings for variables `mode`, `color` and `size`) in the `data/` directory, or create a new one with that content, if none exists yet:
 ```lua
 require('tables')
 config = require('config')
@@ -258,7 +258,7 @@ settings = config.load(defaults)
 
 To save settings to file, there are two modes, a global and a per-character local mode. To save settings for one character only, call `settings:save()`, where `settings` contains the current settings structure. To save it globally for all characters, use `settings:save('all')`.
 
-**Note**: a setting must be saved globally at least once before it can be saved for individual characters.
+If the file exists, but a setting doesn't, the file will be amended accordingly. That way, new settings can be introduced to an addon, and upon load, the default value for that setting will always appear in the file.
 
 Continuing from the above example:
 
@@ -323,9 +323,9 @@ end
 return foo
 ```
 
-Then the including file would not just `require 'foo'`, but instead assign it to a variable:
+Then the including file would not just `require('foo')`, but instead assign it to a variable:
 ```lua
-f = require 'foo'
+f = require('foo')
 
 f.m()
 ```
