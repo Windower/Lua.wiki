@@ -96,13 +96,17 @@ Returns the currently set ingame chat filters.
 Returns a table of the user's Windower settings.  The structure is as follows:
 ```
 {  
-    x_res: int  
-    y_res: int  
-    ui_x_res: int  
-    ui_y_res: int  
-    launcher_version: number  
-    window_x_pos: int  
-    window_y_pos: int  
+    x_res: int
+    y_res: int
+    ui_x_res: int
+    ui_y_res: int
+    window_x_pos: int
+    window_y_pos: int
+    launcher_version: string
+    hook_version: string
+    ffxi_version: string
+    branch: string
+    profile_name: string
 }
 ```
 
