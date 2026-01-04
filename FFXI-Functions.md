@@ -428,7 +428,7 @@ Resets all blue magic spells.
 
 ### windower.ffxi.run(...)
 *No arguments*:
-Walks in the currently facing direction
+Runs in the currently facing direction
 
 *bool* `run`:
 Starts/stops running if the argument is `true`/`false`
