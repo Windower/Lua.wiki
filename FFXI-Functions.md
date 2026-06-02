@@ -415,7 +415,7 @@ Returns a table containing *all learned* spells. Table is indexed by spell ID an
 Stores the item at the specified slot in your inventory to a specified bag. If count is not provided, it only moves one item.
 
 ### windower.ffxi.remove\_blue\_magic_spell(index)
-*number* `index`:
+`index` *number*:
 The slot of the spell to remove.
 
 Removes the specified blue magic spell.
@@ -430,18 +430,19 @@ Resets all blue magic spells.
 *No arguments*:
 Runs in the currently facing direction
 
-*bool* `run`:
+`run` *bool*:
 Starts/stops running if the argument is `true`/`false`
 
-*float* `radian`:
+`radian` *float*:
 Starts running in the specified direction
   * 0 is east, pi/2 south, -pi or pi is west, -pi/2 is north
   * Larger values are gradually reduced to `radian % pi`
 
-*float* `x`, *float* `y` [, *float* `z`]:
+`x` *float*, `y` *float* [, `z` *float*]:
 Starts running in the specified direction, where x faces east and y faces north
   * The values are normalized automatically
   * The `z` value is always ignored, added for completion
+
 ### windower.ffxi.set_attachment(id, slot)
   * `id` *integer* - Item ID of the attachment to equip
   * `slot` *integer* - Slot to equip it in
@@ -483,12 +484,34 @@ Valid bags:
   * `10`: Wardrobe2
   * `11`: Wardrobe3
   * `12`: Wardrobe4
+
 ### windower.ffxi.toggle_walk(walk)
-  * `walk`: *bool* - `true` to turn walk mode on, `false` to turn it off
+  * `walk` *bool* - `true` to turn walk mode on, `false` to turn it off
 
 Turns walk mode on/off, depending on the provided argument. Toggles it if no argument provided.
 
 ### windower.ffxi.turn(dir)
-  * `dir`: *float* - Radian of the angle to turn
+  * `dir` *float* - Radian of the angle to turn
 
 Turns into the specified direction. Regular values go from `-pi` to `+pi` for a full turn (`-pi` faces westwards, rises counter-clockwise with `0` being east until `+pi` west again). Values outside of the range are accepted and gradually reduced. The character will keep spinning during that time, although it's hardly noticeable for other players.
+
+### windower.ffxi.wide_scan_track_index(index)
+  * `index` *integer* - Index in the mob array of the mob to track
+
+Returns `true` if the mob was a valid tracking target and tracking was started. A mob is a valid target as long as it has appeared in the most recent wide scan.
+
+### windower.ffxi.wide_scan_get_tracking_info()
+Returns a table containing the tracking info for currently tracked target.
+```
+{
+index: int
+level: int
+status: int
+x: number
+y: number
+z: number
+}
+```
+
+### windower.ffxi.wide_scan_stop_tracking()
+Stops any current tracking if one is in progress. Executes a wide scan after tracking is stopped to mimic vanilla behavior.
