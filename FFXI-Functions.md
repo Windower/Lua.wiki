@@ -504,12 +504,12 @@ Returns `true` if the mob was a valid tracking target and tracking was started. 
 Returns a table containing the tracking info for currently tracked target.
 ```
 {
-index: int
-level: int
-status: int
-x: number
-y: number
-z: number
+  index: int
+  level: int
+  status: int
+  x: number
+  y: number
+  z: number
 }
 ```
 
